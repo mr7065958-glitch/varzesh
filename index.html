@@ -101,7 +101,6 @@
   .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); background: #0072ff; color: #fff; padding: 12px 22px; border-radius: 14px; font-size: .9rem; font-family: inherit; z-index: 200; opacity: 0; transition: opacity .3s; pointer-events: none; }
   .toast.on { opacity: 1; }
 
-  /* ============ برنامه‌ی سینه‌ی جدید (تایمری) ============ */
   .chest-stage {
     background: #0e0e0e; border: 1px solid #1e1e1e;
     border-radius: 16px; padding: 24px; text-align: center;
@@ -135,71 +134,53 @@
 </head>
 <body>
 
-<!-- ================= خانه ================= -->
 <div class="screen active" id="home">
   <div class="topbar">
     <h2>دفتر ورزش من</h2>
     <div class="streak">🔥 <b id="streak-num">0</b> روز</div>
   </div>
-
   <div class="progress-bar">
     <div class="row"><span>پیشرفت امروز</span><b id="week-progress">0/0</b></div>
     <div class="progress-track"><div class="progress-fill" id="week-fill" style="width:0%"></div></div>
   </div>
-
-  <div class="card">
-    <h3>💡 نکته‌ی امروز</h3>
-    <p id="daily-tip"></p>
-  </div>
-
-  <div class="card">
-    <h3>✅ چک‌لیست امروز</h3>
-    <div id="today-checks"></div>
-  </div>
-
-  <div class="card">
-    <h3>🗓 تمرین امروز</h3>
-    <div id="today-workout"></div>
-  </div>
+  <div class="card"><h3>💡 نکته‌ی امروز</h3><p id="daily-tip"></p></div>
+  <div class="card"><h3>✅ چک‌لیست امروز</h3><div id="today-checks"></div></div>
+  <div class="card"><h3>🗓 تمرین امروز</h3><div id="today-workout"></div></div>
 </div>
 
-<!-- ================= برنامه ================= -->
 <div class="screen" id="plan">
   <div class="topbar">
     <button class="back-btn" onclick="go('home')">← برگشت</button>
     <h2>برنامه</h2>
     <div style="width:70px"></div>
   </div>
-
   <div id="plan-body"></div>
 </div>
 
-<!-- ================= برنامه‌ی سینه (اجرا) ================= -->
 <div class="screen" id="chestRun">
   <div class="topbar">
     <button class="back-btn" onclick="stopChestRun(); go('plan')">← برگشت</button>
     <h2>سینه</h2>
     <div style="width:70px"></div>
   </div>
-
   <div class="chest-progress"><div class="fill" id="chest-fill" style="width:0%"></div></div>
-
   <div class="chest-stage" id="chest-stage">
     <div class="name" id="chest-name">—</div>
-    <div class="timer" id="chest-timer">00:30</div>
+    <div class="timer" id="chest-timer">00:15</div>
     <div class="reps" id="chest-reps">—</div>
     <div class="rest-label" id="chest-rest" style="display:none">استراحت</div>
   </div>
-
   <div class="chest-nav">
     <button class="btn ghost" onclick="chestPrev()">قبلی</button>
     <button class="btn blue" onclick="chestNext()">بعدی</button>
   </div>
-
+  <div class="chest-nav" style="margin-top:8px">
+    <button class="btn" id="chest-toggle-btn" onclick="toggleChestTimer()" style="display:none">⏸ توقف</button>
+    <button class="btn blue" id="chest-done-btn" onclick="chestMarkDone()" style="display:none">✅ انجام شد</button>
+  </div>
   <button class="btn ghost full" onclick="stopChestRun(); go('plan')" style="margin-top:14px">پایان</button>
 </div>
 
-<!-- ================= تغذیه ================= -->
 <div class="screen" id="nutrition">
   <div class="topbar">
     <button class="back-btn" onclick="go('home')">← برگشت</button>
@@ -209,7 +190,6 @@
   <div id="nutrition-body"></div>
 </div>
 
-<!-- ================= یادآورها ================= -->
 <div class="screen" id="reminders">
   <div class="topbar">
     <button class="back-btn" onclick="go('home')">← برگشت</button>
@@ -221,7 +201,6 @@
   <button class="btn full blue" onclick="requestNotif()" style="margin-top:14px">فعال‌سازی اعلان</button>
 </div>
 
-<!-- ================= وزن ================= -->
 <div class="screen" id="weight">
   <div class="topbar">
     <button class="back-btn" onclick="go('home')">← برگشت</button>
@@ -238,33 +217,20 @@
   <div id="weight-history"></div>
 </div>
 
-<!-- ================= آمار ================= -->
 <div class="screen" id="stats">
   <div class="topbar">
     <button class="back-btn" onclick="go('home')">← برگشت</button>
     <h2>آمار</h2>
     <div style="width:70px"></div>
   </div>
-
-  <div class="stat-section">
-    <h3>✅ ماموریت‌های انجام‌شده‌ی امروز</h3>
-    <div id="done-list"></div>
-  </div>
-
-  <div class="stat-section">
-    <h3>❌ ماموریت‌های انجام‌نشده‌ی امروز</h3>
-    <div id="miss-list"></div>
-  </div>
-
+  <div class="stat-section"><h3>✅ ماموریت‌های انجام‌شده‌ی امروز</h3><div id="done-list"></div></div>
+  <div class="stat-section"><h3>❌ ماموریت‌های انجام‌نشده‌ی امروز</h3><div id="miss-list"></div></div>
   <button class="btn blue full" onclick="showPeriodStats('week')">📊 آمار هفتگی</button>
   <button class="btn full" onclick="showPeriodStats('month')" style="margin-top:8px">📊 آمار ماهانه</button>
-
   <div id="period-stats" style="margin-top:18px"></div>
-
   <button class="btn ghost full" onclick="resetAll()" style="margin-top:24px">پاک کردن همه‌ی داده‌ها</button>
 </div>
 
-<!-- ================= BMI ================= -->
 <div class="screen" id="bmi">
   <div class="topbar">
     <button class="back-btn" onclick="go('home')">← برگشت</button>
@@ -283,7 +249,6 @@
   </div>
 </div>
 
-<!-- ================= ناوبری پایین ================= -->
 <div class="bottom-nav">
   <button class="sel" data-nav="home" onclick="go('home')"><span class="ic">🏠</span>خانه</button>
   <button data-nav="plan" onclick="go('plan')"><span class="ic">🗓</span>برنامه</button>
@@ -295,9 +260,6 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* =========================================================
-   وضعیت و ذخیره‌سازی
-   ========================================================= */
 const DEFAULT_STATE = {
   goal: null, level: null, days: [], place: null, age: null,
   weight: null, height: null,
@@ -313,9 +275,6 @@ const DEFAULT_STATE = {
 let state = JSON.parse(localStorage.getItem('vw_state') || 'null') || structuredClone(DEFAULT_STATE);
 function save() { localStorage.setItem('vw_state', JSON.stringify(state)); }
 
-/* =========================================================
-   چک‌لیست ۱۶ موردی
-   ========================================================= */
 const CHECK_ITEMS = [
   { key:'robot',      lbl:'⌨️🖱 تست ربات رو انجام دادم' },
   { key:'trade',      lbl:'🎬 آموزش ترید رو دیدم' },
@@ -335,9 +294,6 @@ const CHECK_ITEMS = [
   { key:'shower',     lbl:'🚿 بعد از ۲ روز حمام رفتم' }
 ];
 
-/* =========================================================
-   برنامه‌ی سینه‌ی جدید (زمانی/تکراری + تایمر)
-   ========================================================= */
 const CHEST_EX = [
   { name:'پرش پروانه',      type:'time', val:30,  reps:'۳۰ ثانیه' },
   { name:'شنا صعودی',       type:'reps', val:16,  reps:'۱۶ تکرار' },
@@ -349,11 +305,9 @@ const CHEST_EX = [
   { name:'کشش کبری',        type:'time', val:20,  reps:'۲۰ ثانیه' },
   { name:'کشش سینه',        type:'time', val:20,  reps:'۲۰ ثانیه' }
 ];
-const CHEST_REST_SEC = 20;  // استراحت بین حرکات
+const CHEST_PREP_SEC = 15;
+const CHEST_REST_SEC = 20;
 
-/* =========================================================
-   تغذیه
-   ========================================================= */
 const NUTRITION = {
   muscle: {
     title:'تغذیه برای حجم (عضله‌سازی)',
@@ -411,9 +365,6 @@ const DAILY_TIPS = [
   'وزن‌کشی هفتگی، نه روزانه — نوسان‌های روزانه طبیعی‌ست.'
 ];
 
-/* =========================================================
-   ناوبری
-   ========================================================= */
 function go(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -436,22 +387,16 @@ function toast(msg) {
   setTimeout(() => t.classList.remove('on'), 2200);
 }
 
-/* =========================================================
-   صفحه‌ی اصلی
-   ========================================================= */
 function renderHome() {
   document.getElementById('streak-num').textContent = (state.daysDone || []).length;
-
   const today = dateStr();
   const checks = (state.checks && state.checks[today]) || [];
   const total = CHECK_ITEMS.length;
   const done = checks.length;
   document.getElementById('week-progress').textContent = `${done}/${total}`;
   document.getElementById('week-fill').style.width = (done / total * 100) + '%';
-
   const tipIdx = new Date().getDate() % DAILY_TIPS.length;
   document.getElementById('daily-tip').textContent = DAILY_TIPS[tipIdx];
-
   document.getElementById('today-checks').innerHTML = CHECK_ITEMS.map(it => {
     const on = checks.includes(it.key) ? 'on' : '';
     return `<div class="check-row ${on}" onclick="toggleCheck('${it.key}')">
@@ -459,7 +404,6 @@ function renderHome() {
       <div class="lbl">${it.lbl}</div>
     </div>`;
   }).join('');
-
   const dayName = getTodayName();
   const isTrain = (state.days || []).includes(dayName);
   const tw = document.getElementById('today-workout');
@@ -489,117 +433,179 @@ function toggleCheck(key) {
   renderHome();
 }
 
-/* =========================================================
-   برنامه: سینه (دکمه شروع) + طناب زدن
-   ========================================================= */
 function renderPlan() {
   const body = document.getElementById('plan-body');
   body.innerHTML = `
     <div class="card">
       <h3>🏋️ برنامه‌ی سینه</h3>
-      <p>۹ حرکت — دکمه‌ی شروع رو بزن تا تایمر هر حرکت شروع بشه. بین حرکات ۲۰ ثانیه استراحت.</p>
+      <p>۹ حرکت — ۱۵ ثانیه آماده‌سازی قبل از شروع، ۲۰ ثانیه استراحت بین حرکات.</p>
       <button class="btn blue full" onclick="startChestRun()" style="margin-top:14px">شروع</button>
     </div>
-
     <div class="card">
       <h3>🪢 برنامه‌ی طناب زدن</h3>
       <div class="ex-card" style="margin-top:10px">
-        <div>
-          <div class="name">طناب زدن</div>
-          <div class="meta"><b>۶۰۰ عدد</b></div>
-        </div>
+        <div><div class="name">طناب زدن</div><div class="meta"><b>۶۰۰ عدد</b></div></div>
         <div class="tag">کاردیو</div>
       </div>
-    </div>
-  `;
+    </div>`;
 }
 
-/* =========================================================
-   اجرای برنامه‌ی سینه (تایمری)
-   ========================================================= */
-let chestIdx = 0, chestTimer = null, chestResting = false;
+let chestIdx = 0, chestTimer = null, chestPaused = false, chestPhase = 'prep', chestRemaining = 0, chestResting = false;
 
 function startChestRun() {
-  chestIdx = 0;
-  chestResting = false;
+  chestIdx = 0; chestResting = false; chestPaused = false;
+  chestPhase = 'prep'; chestRemaining = CHEST_PREP_SEC;
   go('chestRun');
   renderChestStage();
-  startChestTimer();
+  playWaterSound();
+  startChestCountdown();
 }
 
 function renderChestStage() {
   const e = CHEST_EX[chestIdx];
-  document.getElementById('chest-name').textContent = e.name;
-  document.getElementById('chest-reps').textContent = e.reps;
-  document.getElementById('chest-rest').style.display = 'none';
-  const fill = (chestIdx / CHEST_EX.length) * 100;
-  document.getElementById('chest-fill').style.width = fill + '%';
-  document.getElementById('chest-timer').textContent = formatTime(e.val);
-}
-
-function startChestTimer() {
-  clearInterval(chestTimer);
-  const e = CHEST_EX[chestIdx];
-  chestResting = false;
-  let remaining = e.val;
-  document.getElementById('chest-timer').textContent = formatTime(remaining);
-
-  chestTimer = setInterval(() => {
-    remaining--;
-    document.getElementById('chest-timer').textContent = formatTime(remaining);
-    if (remaining <= 0) {
-      clearInterval(chestTimer);
-      if (chestIdx < CHEST_EX.length - 1) {
-        // برو به استراحت
-        startChestRest();
-      } else {
-        // تموم شد
-        finishChestRun();
-      }
-    }
-  }, 1000);
-}
-
-function startChestRest() {
-  chestResting = true;
+  const nameEl = document.getElementById('chest-name');
+  const timerEl = document.getElementById('chest-timer');
+  const repsEl = document.getElementById('chest-reps');
   const restEl = document.getElementById('chest-rest');
-  restEl.style.display = 'inline-block';
-  restEl.textContent = 'استراحت';
-  let remaining = CHEST_REST_SEC;
-  document.getElementById('chest-timer').textContent = formatTime(remaining);
+  const toggleBtn = document.getElementById('chest-toggle-btn');
+  const doneBtn = document.getElementById('chest-done-btn');
+  document.getElementById('chest-fill').style.width = ((chestIdx / CHEST_EX.length) * 100) + '%';
+  restEl.style.display = 'none';
 
+  if (chestPhase === 'prep') {
+    nameEl.textContent = 'آماده‌سازی';
+    timerEl.textContent = formatTime(chestRemaining);
+    repsEl.textContent = '۱۵ ثانیه تا شروع';
+    toggleBtn.style.display = 'inline-block';
+    doneBtn.style.display = 'none';
+    toggleBtn.textContent = chestPaused ? '▶️ ادامه' : '⏸ توقف';
+  } else if (chestPhase === 'exercise') {
+    nameEl.textContent = e.name;
+    repsEl.textContent = e.reps;
+    if (e.type === 'time') {
+      timerEl.textContent = formatTime(chestRemaining);
+      toggleBtn.style.display = 'inline-block';
+      doneBtn.style.display = 'none';
+      toggleBtn.textContent = chestPaused ? '▶️ ادامه' : '⏸ توقف';
+    } else {
+      timerEl.textContent = '—';
+      toggleBtn.style.display = 'none';
+      doneBtn.style.display = 'inline-block';
+    }
+  } else if (chestPhase === 'rest') {
+    nameEl.textContent = e.name;
+    restEl.style.display = 'inline-block';
+    restEl.textContent = 'استراحت';
+    timerEl.textContent = formatTime(chestRemaining);
+    toggleBtn.style.display = 'none';
+    doneBtn.style.display = 'none';
+  }
+}
+
+function startChestCountdown() {
   clearInterval(chestTimer);
   chestTimer = setInterval(() => {
-    remaining--;
-    document.getElementById('chest-timer').textContent = formatTime(remaining);
-    if (remaining <= 0) {
+    if (chestPaused) return;
+    chestRemaining--;
+    updateChestTimerDisplay();
+    if (chestRemaining <= 0) {
       clearInterval(chestTimer);
-      chestIdx++;
-      chestResting = false;
-      renderChestStage();
-      startChestTimer();
+      playWaterSound();
+      chestPhaseTransition();
     }
   }, 1000);
+}
+
+function updateChestTimerDisplay() {
+  document.getElementById('chest-timer').textContent = formatTime(Math.max(0, chestRemaining));
+}
+
+function chestPhaseTransition() {
+  if (chestPhase === 'prep') {
+    chestPhase = 'exercise';
+    chestPaused = false;
+    const e = CHEST_EX[chestIdx];
+    if (e.type === 'time') {
+      chestRemaining = e.val;
+      playWaterSound();
+      startChestCountdown();
+    } else {
+      chestRemaining = 0;
+    }
+    renderChestStage();
+  } else if (chestPhase === 'exercise') {
+    if (chestIdx < CHEST_EX.length - 1) {
+      chestPhase = 'rest'; chestResting = true;
+      chestRemaining = CHEST_REST_SEC;
+      playWaterSound();
+      renderChestStage();
+      startChestCountdown();
+    } else {
+      finishChestRun();
+    }
+  } else if (chestPhase === 'rest') {
+    chestResting = false;
+    chestIdx++;
+    chestPhase = 'exercise';
+    chestPaused = false;
+    const e = CHEST_EX[chestIdx];
+    if (e.type === 'time') {
+      chestRemaining = e.val;
+      playWaterSound();
+      startChestCountdown();
+    } else {
+      chestRemaining = 0;
+    }
+    renderChestStage();
+  }
+}
+
+function toggleChestTimer() {
+  chestPaused = !chestPaused;
+  renderChestStage();
+}
+
+function chestMarkDone() {
+  if (chestPhase !== 'exercise') return;
+  playWaterSound();
+  chestPhaseTransition();
+}
+
+function chestNext() {
+  if (chestIdx < CHEST_EX.length - 1) {
+    clearInterval(chestTimer);
+    chestPaused = false; chestResting = false;
+    chestIdx++; chestPhase = 'exercise';
+    const e = CHEST_EX[chestIdx];
+    if (e.type === 'time') {
+      chestRemaining = e.val;
+      startChestCountdown();
+    } else {
+      chestRemaining = 0;
+    }
+    renderChestStage();
+  }
+}
+function chestPrev() {
+  if (chestIdx > 0) {
+    clearInterval(chestTimer);
+    chestPaused = false; chestResting = false;
+    chestIdx--; chestPhase = 'exercise';
+    const e = CHEST_EX[chestIdx];
+    if (e.type === 'time') {
+      chestRemaining = e.val;
+      startChestCountdown();
+    } else {
+      chestRemaining = 0;
+    }
+    renderChestStage();
+  }
 }
 
 function stopChestRun() {
   clearInterval(chestTimer);
   chestResting = false;
-}
-
-function chestNext() {
-  if (chestIdx < CHEST_EX.length - 1) {
-    chestIdx++;
-    renderChestStage();
-    startChestTimer();
-  }
-}
-function chestPrev() {
-  if (chestIdx > 0) {
-    chestIdx--;
-    renderChestStage();
-    startChestTimer();
-  }
+  chestPaused = false;
 }
 
 function finishChestRun() {
@@ -615,9 +621,6 @@ function formatTime(sec) {
   return `${m}:${s}`;
 }
 
-/* =========================================================
-   تغذیه
-   ========================================================= */
 function renderNutrition() {
   const goal = state.goal || 'fit';
   const n = NUTRITION[goal];
@@ -627,8 +630,7 @@ function renderNutrition() {
     html += `<div class="meal"><div class="ic">${m.ic}</div><div class="body">
       <div class="title">${m.title}</div><div class="desc">${m.desc}</div></div></div>`;
   });
-  html += `</div>`;
-  html += `<div class="card"><h3>💡 نکات کلیدی</h3>`;
+  html += `</div><div class="card"><h3>💡 نکات کلیدی</h3>`;
   n.tips.forEach(t => {
     html += `<div style="display:flex;gap:8px;margin-bottom:10px;font-size:.88rem;color:#aaa;line-height:1.8"><span>•</span><span>${t}</span></div>`;
   });
@@ -636,9 +638,6 @@ function renderNutrition() {
   document.getElementById('nutrition-body').innerHTML = html;
 }
 
-/* =========================================================
-   یادآورها
-   ========================================================= */
 function renderReminders() {
   const body = document.getElementById('reminders-body');
   const r = state.reminders.water;
@@ -696,9 +695,6 @@ function sendNotification(title, body) {
   if (Notification.permission === 'granted') new Notification(title, { body });
 }
 
-/* =========================================================
-   صدای یادآور آب (زنگ گوشی — ۱ بار، بلند)
-   ========================================================= */
 function playWaterSound() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -736,9 +732,6 @@ function playWaterSound() {
   } catch(e) { console.warn('sound error', e); }
 }
 
-/* =========================================================
-   وزن
-   ========================================================= */
 function renderWeight() {
   const latest = state.weights && state.weights.length ? state.weights[state.weights.length - 1] : null;
   document.getElementById('weight-num').textContent = latest ? latest.kg.toFixed(1) : '--';
@@ -774,24 +767,17 @@ function addWeight() {
   renderWeight();
 }
 
-/* =========================================================
-   آمار
-   ========================================================= */
 function renderStats() {
   const today = dateStr();
   const checks = (state.checks && state.checks[today]) || [];
-
   const done = CHECK_ITEMS.filter(it => checks.includes(it.key));
   const miss = CHECK_ITEMS.filter(it => !checks.includes(it.key));
-
   document.getElementById('done-list').innerHTML = done.length === 0
     ? `<div style="color:#555;font-size:.85rem">هنوز کاری انجام ندادی</div>`
     : done.map(it => `<div class="check-row on" style="cursor:default"><div class="check-box">✓</div><div class="lbl">${it.lbl}</div></div>`).join('');
-
   document.getElementById('miss-list').innerHTML = miss.length === 0
     ? `<div style="color:#4caf50;font-size:.85rem">همه‌ی کارها انجام شد! 🎉</div>`
     : miss.map(it => `<div class="check-row" style="cursor:default"><div class="check-box"></div><div class="lbl">${it.lbl}</div></div>`).join('');
-
   document.getElementById('period-stats').innerHTML = '';
 }
 
@@ -803,7 +789,6 @@ function showPeriodStats(period) {
     const d = new Date(today.getTime() - i * 86400000);
     dates.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);
   }
-
   const stats = CHECK_ITEMS.map(it => {
     let doneCount = 0;
     dates.forEach(ds => {
@@ -814,24 +799,20 @@ function showPeriodStats(period) {
              pctDone: Math.round(doneCount / days * 100),
              pctMiss: Math.round((days - doneCount) / days * 100) };
   });
-
   const sortedDone = [...stats].sort((a,b) => b.done - a.done).slice(0, 5);
   const sortedMiss = [...stats].sort((a,b) => b.miss - a.miss).slice(0, 5);
-
   let html = `<div class="stat-section"><h3>📈 بیشترین انجام‌شده (${period === 'week' ? 'هفته' : 'ماه'} اخیر)</h3>`;
   sortedDone.forEach(s => {
     html += `<div class="stat-item"><span class="lbl">${s.item.lbl}</span><span class="pct">${s.pctDone}٪</span></div>
       <div class="stat-bar"><div class="fill" style="width:${s.pctDone}%"></div></div>`;
   });
   html += `</div>`;
-
   html += `<div class="stat-section"><h3>📉 بیشترین انجام‌نشده (${period === 'week' ? 'هفته' : 'ماه'} اخیر)</h3>`;
   sortedMiss.forEach(s => {
     html += `<div class="stat-item"><span class="lbl">${s.item.lbl}</span><span class="pct" style="color:#ff6b35">${s.pctMiss}٪</span></div>
       <div class="stat-bar miss"><div class="fill" style="width:${s.pctMiss}%"></div></div>`;
   });
   html += `</div>`;
-
   document.getElementById('period-stats').innerHTML = html;
 }
 
@@ -841,9 +822,6 @@ function resetAll() {
   location.reload();
 }
 
-/* =========================================================
-   BMI
-   ========================================================= */
 function renderBMI() {
   if (state.height) document.getElementById('bmi-height').value = state.height;
   if (state.weight) document.getElementById('bmi-weight').value = state.weight;
@@ -864,9 +842,6 @@ function calcBMI() {
   document.getElementById('bmi-result').style.display = 'block';
 }
 
-/* =========================================================
-   کمکی‌ها
-   ========================================================= */
 function dateStr() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -876,9 +851,6 @@ function getTodayName() {
   return days[new Date().getDay()];
 }
 
-/* =========================================================
-   راه‌اندازی
-   ========================================================= */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 
 if (!state.goal) {
@@ -889,7 +861,6 @@ if (!state.goal) {
   save();
 }
 renderHome();
-
 if (state.reminders.water.on) scheduleWaterReminder();
 </script>
 </body>
