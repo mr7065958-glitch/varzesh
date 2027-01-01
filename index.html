@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>دفتر ورزش من</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #000; color: #fff;
+    font-family: Tahoma, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+  }
+  .screen {
+    min-height: 100dvh;
+    display: none;
+    flex-direction: column;
+    padding: 24px 20px;
+    animation: fade .35s ease;
+  }
+  .screen.active { display: flex; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- صفحه ۱ ---------- */
+  #s1 { align-items: center; justify-content: center; }
+  #s1 h1 {
+    font-size: 2.1rem; font-weight: 800; letter-spacing: 1px;
+    text-align: center; margin: 0 0 40px;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+  .btn {
+    background: #fff; color: #000; border: none;
+    padding: 16px 44px; border-radius: 14px;
+    font-size: 1.15rem; font-weight: 700; font-family: inherit;
+    cursor: pointer; transition: transform .15s, opacity .15s;
+  }
+  .btn:active { transform: scale(.96); opacity: .85; }
+  .btn.ghost {
+    background: transparent; color: #fff;
+    border: 1.5px solid #444;
+  }
+
+  /* ---------- صفحه ۲ ---------- */
+  #s2 { align-items: center; justify-content: center; }
+  #s2 .btn { min-width: 220px; font-size: 1.3rem; padding: 20px; }
+
+  /* ---------- سوال‌ها ---------- */
+  #s3 { justify-content: center; }
+  .q-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 8px; }
+  .q-sub { font-size: .85rem; color: #888; margin-bottom: 22px; }
+  .options { display: flex; flex-direction: column; gap: 12px; }
+  .opt {
+    background: #111; border: 1.5px solid #2a2a2a; color: #fff;
+    padding: 16px; border-radius: 14px; font-size: 1rem; font-family: inherit;
+    text-align: right; cursor: pointer; transition: all .15s;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .opt:active { transform: scale(.98); }
+  .opt.sel { border-color: #fff; background: #1c1c1c; }
+  .opt .check { opacity: 0; font-weight: 900; }
+  .opt.sel .check { opacity: 1; }
+  .days-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  }
+  .day-btn {
+    background: #111; border: 1.5px solid #2a2a2a; color: #fff;
+    padding: 14px 0; border-radius: 12px; font-family: inherit;
+    font-size: .95rem; cursor: pointer; transition: all .15s;
+  }
+  .day-btn.sel { background: #fff; color: #000; border-color: #fff; }
+  .age-input {
+    background: #111; border: 1.5px solid #2a2a2a; color: #fff;
+    padding: 16px; border-radius: 14px; font-size: 1.1rem; font-family: inherit;
+    text-align: center; width: 100%; outline: none;
+  }
+  .age-input:focus { border-color: #fff; }
+  .progress {
+    display: flex; gap: 6px; margin-bottom: 28px;
+  }
+  .progress i {
+    flex: 1; height: 4px; border-radius: 2px; background: #222;
+    transition: background .3s;
+  }
+  .progress i.on { background: #fff; }
+  .nav-row { display: flex; gap: 12px; margin-top: 26px; }
+  .nav-row .btn { flex: 1; padding: 14px; }
+  .nav-row .btn.ghost { border-color: #333; }
+
+  /* ---------- برنامه ---------- */
+  #s4 { padding-bottom: 60px; }
+  .plan-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .plan-head h2 { font-size: 1.4rem; margin: 0; }
+  .day-tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px;
+    margin-bottom: 18px; scrollbar-width: none;
+  }
+  .day-tabs::-webkit-scrollbar { display: none; }
+  .day-tab {
+    flex: 0 0 auto; background: #111; border: 1.5px solid #2a2a2a;
+    color: #bbb; padding: 9px 16px; border-radius: 20px;
+    font-family: inherit; font-size: .88rem; cursor: pointer;
+  }
+  .day-tab.sel { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
+  .day-tab.rest { color: #666; }
+  .exercise {
+    display: flex; align-items: center; gap: 14px;
+    background: #0e0e0e; border: 1px solid #1e1e1e;
+    border-radius: 16px; padding: 14px; margin-bottom: 12px;
+  }
+  .figure {
+    flex: 0 0 74px; height: 96px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ex-info { flex: 1; min-width: 0; }
+  .ex-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .ex-meta { font-size: .8rem; color: #888; }
+  .ex-meta b { color: #ddd; font-weight: 600; }
+  .rest-card {
+    text-align: center; padding: 40px 20px; color: #777;
+    border: 1px dashed #222; border-radius: 16px;
+  }
+  .rest-card .big { font-size: 2rem; margin-bottom: 10px; }
+
+  .tips {
+    margin-top: 24px; background: #0c0c0c; border: 1px solid #1e1e1e;
+    border-radius: 16px; padding: 18px;
+  }
+  .tips h3 { margin: 0 0 14px; font-size: 1.05rem; }
+  .tip { display: flex; gap: 10px; margin-bottom: 12px; font-size: .88rem; color: #aaa; line-height: 1.7; }
+  .tip:last-child { margin-bottom: 0; }
+  .tip .ic { flex: 0 0 auto; font-size: 1.1rem; }
+  .back-btn {
+    background: transparent; border: 1.5px solid #333; color: #ccc;
+    padding: 10px 18px; border-radius: 12px; font-family: inherit;
+    font-size: .85rem; cursor: pointer;
+  }
+
+  /* ---------- انیمیشن آدمک ---------- */
+  svg.fig { width: 100%; height: 100%; overflow: visible; }
+  .limb {
+    stroke: #fff; stroke-width: 3; stroke-linecap: round; fill: none;
+    transform-origin: center;
+  }
+  .head { fill: none; stroke: #fff; stroke-width: 3; }
+  .dumbbell { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+  .fig-anim .torso { animation: breathe 2.6s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+  /* اسکوات */
+  .fig-squat .upper { animation: squatBody 2s ease-in-out infinite; transform-origin: 50px 78px; }
+  .fig-squat .legs { animation: squatLegs 2s ease-in-out infinite; transform-origin: 50px 60px; }
+  @keyframes squatBody { 0%,100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+  @keyframes squatLegs { 0%,100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(8px) scaleY(.82); } }
+  /* شنا / پرس سینه */
+  .fig-push .arms { animation: pushArms 1.6s ease-in-out infinite; transform-origin: 50px 46px; }
+  .fig-push .torso { animation: pushBody 1.6s ease-in-out infinite; }
+  @keyframes pushArms { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+  @keyframes pushBody { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+  /* پرس سرشانه */
+  .fig-overhead .arms { animation: overhead 1.8s ease-in-out infinite; transform-origin: 50px 40px; }
+  @keyframes overhead { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(-4deg); } }
+  /* ددلیفت / خم */
+  .fig-hinge .upper { animation: hinge 2s ease-in-out infinite; transform-origin: 50px 58px; }
+  @keyframes hinge { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(32deg); } }
+  /* کرانچ */
+  .fig-crunch .upper { animation: crunch 1.8s ease-in-out infinite; transform-origin: 50px 62px; }
+  @keyframes crunch { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-38deg); } }
+  /* دویدن درجا */
+  .fig-cardio .larm { animation: swingA 1s ease-in-out infinite; transform-origin: 46px 40px; }
+  .fig-cardio .rarm { animation: swingB 1s ease-in-out infinite; transform-origin: 54px 40px; }
+  .fig-cardio .lleg { animation: swingB 1s ease-in-out infinite; transform-origin: 48px 62px; }
+  .fig-cardio .rleg { animation: swingA 1s ease-in-out infinite; transform-origin: 52px 62px; }
+  @keyframes swingA { 0%,100% { transform: rotate(12deg); } 50% { transform: rotate(-12deg); } }
+  @keyframes swingB { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+  /* پلانک */
+  .fig-plank .whole { animation: plank 3s ease-in-out infinite; }
+  @keyframes plank { 0%,100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+</style>
+</head>
+<body>
+
+<!-- ============ صفحه ۱ ============ -->
+<div class="screen active" id="s1">
+  <h1>بریم بگاییم</h1>
+  <button class="btn" onclick="go('s2')">شروع</button>
+</div>
+
+<!-- ============ صفحه ۲ ============ -->
+<div class="screen" id="s2">
+  <button class="btn" onclick="startQuestions()">برنامه</button>
+</div>
+
+<!-- ============ سوال‌ها ============ -->
+<div class="screen" id="s3">
+  <div class="progress" id="progress"></div>
+  <div id="q-box"></div>
+  <div class="nav-row" id="nav-row"></div>
+</div>
+
+<!-- ============ برنامه ============ -->
+<div class="screen" id="s4">
+  <div class="plan-head">
+    <h2>برنامه‌ی هفتگی</h2>
+    <button class="back-btn" onclick="restart()">از نو</button>
+  </div>
+  <div class="day-tabs" id="day-tabs"></div>
+  <div id="plan-body"></div>
+</div>
+
+<script>
+/* =========================================================
+   وضعیت
+   ========================================================= */
+const state = {
+  goal: null,          // muscle | fat | fit
+  level: null,         // beginner | mid | pro
+  days: [],            // ['شنبه', ...]
+  place: null,         // gym | home
+  age: null,
+  body: null,          // full | upper | lower | core
+  dayIndex: 0
+};
+
+const WEEK = ['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const WEEK_SHORT = { 'شنبه':'ش','یکشنبه':'ی','دوشنبه':'د','سه‌شنبه':'س','چهارشنبه':'چ','پنجشنبه':'پ','جمعه':'ج' };
+
+/* =========================================================
+   ناوبری
+   ========================================================= */
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+function restart() {
+  Object.assign(state, { goal:null, level:null, days:[], place:null, age:null, body:null, dayIndex:0 });
+  go('s1');
+}
+
+/* =========================================================
+   سوال‌ها
+   ========================================================= */
+const QUESTIONS = [
+  {
+    key: 'goal',
+    title: 'هدفت چیه؟',
+    sub: 'بر اساس هدف، نوع تمرین عوض می‌شه',
+    type: 'single',
+    options: [
+      { v:'muscle', t:'عضله‌سازی' },
+      { v:'fat',    t:'چربی‌سوزی' },
+      { v:'fit',    t:'تناسب اندام' }
+    ]
+  },
+  {
+    key: 'level',
+    title: 'سابقه‌ی تمرینت چقدره؟',
+    sub: 'شدت برنامه رو تنظیم می‌کنیم',
+    type: 'single',
+    options: [
+      { v:'beginner', t:'تازه‌کار' },
+      { v:'mid',      t:'متوسط' },
+      { v:'pro',      t:'حرفه‌ای' }
+    ]
+  },
+  {
+    key: 'days',
+    title: 'کدوم روزهای هفته تمرین می‌کنی؟',
+    sub: 'می‌تونی چند تا انتخاب کنی',
+    type: 'multi',
+    options: WEEK.map(d => ({ v:d, t:d }))
+  },
+  {
+    key: 'place',
+    title: 'کجا تمرین می‌کنی؟',
+    sub: 'با دمبل یا بدون دمبل',
+    type: 'single',
+    options: [
+      { v:'gym',  t:'باشگاه (با دمبل)' },
+      { v:'home', t:'خانه (بدون دمبل)' }
+    ]
+  },
+  {
+    key: 'age',
+    title: 'چند سالته؟',
+    sub: 'برای تنظیم شدت و نکات',
+    type: 'age'
+  },
+  {
+    key: 'body',
+    title: 'کدوم قسمت بدن برات مهم‌تره؟',
+    sub: 'تمرکز برنامه رو روش می‌ذاریم',
+    type: 'single',
+    options: [
+      { v:'full',  t:'کل بدن' },
+      { v:'upper', t:'بالاتنه' },
+      { v:'lower', t:'پایین‌تنه' },
+      { v:'core',  t:'شکم و مرکز بدن' }
+    ]
+  }
+];
+
+let qIndex = 0;
+
+function startQuestions() {
+  qIndex = 0;
+  renderQuestion();
+  go('s3');
+}
+
+function renderProgress() {
+  const p = document.getElementById('progress');
+  p.innerHTML = QUESTIONS.map((_, i) =>
+    `<i class="${i <= qIndex ? 'on' : ''}"></i>`).join('');
+}
+
+function renderQuestion() {
+  renderProgress();
+  const q = QUESTIONS[qIndex];
+  const box = document.getElementById('q-box');
+  let html = `<div class="q-title">${q.title}</div>
+              <div class="q-sub">${q.sub}</div>`;
+
+  if (q.type === 'single') {
+    html += '<div class="options">';
+    q.options.forEach(o => {
+      const sel = state[q.key] === o.v ? 'sel' : '';
+      html += `<button class="opt ${sel}" onclick="pick('${q.key}','${o.v}',this)">
+                 <span>${o.t}</span><span class="check">✓</span>
+               </button>`;
+    });
+    html += '</div>';
+  } else if (q.type === 'multi') {
+    html += '<div class="days-grid">';
+    q.options.forEach(o => {
+      const sel = state[q.key].includes(o.v) ? 'sel' : '';
+      html += `<button class="day-btn ${sel}" onclick="toggleDay('${o.v}',this)">${o.t}</button>`;
+    });
+    html += '</div>';
+  } else if (q.type === 'age') {
+    html += `<input class="age-input" id="age-input" type="number" inputmode="numeric"
+              placeholder="مثلاً ۲۵" value="${state.age ?? ''}"
+              oninput="state.age = this.value">`;
+  }
+
+  box.innerHTML = html;
+
+  // دکمه‌های ناوبری
+  const nav = document.getElementById('nav-row');
+  let navHtml = '';
+  if (qIndex > 0) navHtml += `<button class="btn ghost" onclick="prevQ()">قبلی</button>`;
+  if (qIndex < QUESTIONS.length - 1) {
+    navHtml += `<button class="btn" onclick="nextQ()">بعدی</button>`;
+  } else {
+    navHtml += `<button class="btn" onclick="buildPlan()">برنامه‌م رو بساز</button>`;
+  }
+  nav.innerHTML = navHtml;
+}
+
+function pick(key, val, el) {
+  state[key] = val;
+  el.parentElement.querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  setTimeout(nextQ, 180);
+}
+function toggleDay(day, el) {
+  const i = state.days.indexOf(day);
+  if (i > -1) { state.days.splice(i, 1); el.classList.remove('sel'); }
+  else { state.days.push(day); el.classList.add('sel'); }
+}
+function nextQ() {
+  const q = QUESTIONS[qIndex];
+  if (q.type === 'multi' && state.days.length === 0) { alert('حداقل یه روز انتخاب کن'); return; }
+  if (q.type === 'age') {
+    const a = parseInt(state.age, 10);
+    if (!a || a < 10 || a > 99) { alert('سن درست وارد کن'); return; }
+    state.age = a;
+  }
+  if (q.type === 'single' && !state[q.key]) { alert('یه گزینه انتخاب کن'); return; }
+  if (qIndex < QUESTIONS.length - 1) { qIndex++; renderQuestion(); }
+}
+function prevQ() { if (qIndex > 0) { qIndex--; renderQuestion(); } }
+
+/* =========================================================
+   کتابخانه‌ی حرکات
+   ========================================================= */
+// هر حرکت: name, fig (کلاس انیمیشن), reps, sets, meta, hasDb
+const EX = {
+  // --- اسکوات ---
+  squat:      { name:'اسکوات',           fig:'squat',    unit:'تکرار', base:[3,12], db:false },
+  goblet:     { name:'گابلت اسکوات',      fig:'squat',    unit:'تکرار', base:[3,10], db:true  },
+  // --- پرس ---
+  pushup:     { name:'شنا',               fig:'push',     unit:'تکرار', base:[3,10], db:false },
+  bench:      { name:'پرس سینه دمبل',     fig:'push',     unit:'تکرار', base:[3,10], db:true  },
+  // --- سرشانه ---
+  shoulder:   { name:'پرس سرشانه',        fig:'overhead', unit:'تکرار', base:[3,10], db:true  },
+  pike:       { name:'پایک پوش‌آپ',       fig:'overhead', unit:'تکرار', base:[3,8],  db:false },
+  // --- پشت / کشش ---
+  row:        { name:'روئینگ دمبل',       fig:'hinge',    unit:'تکرار', base:[3,10], db:true  },
+  superman:   { name:'سوپرمن',            fig:'hinge',    unit:'تکرار', base:[3,12], db:false },
+  // --- خم / ددلیفت ---
+  deadlift:   { name:'ددلیفت',            fig:'hinge',    unit:'تکرار', base:[3,8],  db:true  },
+  hinge:      { name:'خم لگن (هیپ هینج)', fig:'hinge',    unit:'تکرار', base:[3,12], db:false },
+  // --- پا ---
+  lunge:      { name:'لانج',              fig:'squat',    unit:'تکرار', base:[3,10], db:false },
+  calf:       { name:'ساق پا',            fig:'squat',    unit:'تکرار', base:[3,15], db:false },
+  // --- مرکز بدن ---
+  plank:      { name:'پلانک',             fig:'plank',    unit:'ثانیه', base:[3,30], db:false },
+  crunch:     { name:'کرانچ',             fig:'crunch',   unit:'تکرار', base:[3,15], db:false },
+  legraise:   { name:'بالا آوردن پا',     fig:'crunch',   unit:'تکرار', base:[3,12], db:false },
+  // --- کاردیو ---
+  run:        { name:'دویدن درجا',        fig:'cardio',   unit:'ثانیه', base:[3,45], db:false },
+  jump:       { name:'جامپینگ جک',        fig:'cardio',   unit:'ثانیه', base:[3,30], db:false },
+  burpee:     { name:'برپی',              fig:'cardio',   unit:'تکرار', base:[3,8],  db:false }
+};
+
+/* =========================================================
+   ساخت برنامه
+   ========================================================= */
+function exerciseTemplate(key, level) {
+  const e = EX[key];
+  let sets = e.base[0], reps = e.base[1];
+  if (level === 'mid') { sets += 1; reps = Math.round(reps * 1.2); }
+  if (level === 'pro') { sets += 1; reps = Math.round(reps * 1.5); }
+  return {
+    key,
+    name: e.name,
+    fig: e.fig,
+    sets,
+    reps,
+    unit: e.unit,
+    hasDb: e.db && state.place === 'gym'
+  };
+}
+
+function pickExercises(dayType) {
+  const gym = state.place === 'gym';
+  const body = state.body;
+  const goal = state.goal;
+
+  // استخر است بر اساس نوع روز و هدف
+  const pool = {
+    full: gym
+      ? ['squat','goblet','bench','pushup','row','deadlift','shoulder','plank','crunch','run']
+      : ['squat','pushup','hinge','pike','superman','plank','crunch','run','jump','legraise'],
+    upper: gym
+      ? ['bench','pushup','shoulder','row','pike','plank','crunch']
+      : ['pushup','pike','superman','plank','crunch','run','jump'],
+    lower: gym
+      ? ['squat','goblet','deadlift','lunge','calf','plank','crunch']
+      : ['squat','lunge','hinge','calf','plank','crunch','run'],
+    core:  ['plank','crunch','legraise','run','jump','burpee']
+  };
+
+  let list = pool[body] || pool.full;
+
+  // هدف: چربی‌سوزی کاردیو بیشتر، عضله‌سازی قدرتی بیشتر
+  if (goal === 'fat' && !list.includes('run')) list = ['run', ...list];
+  if (goal === 'fat' && !list.includes('burpee')) list = [...list, 'burpee'];
+  if (goal === 'muscle') list = list.filter(k => !['run','jump','burpee'].includes(k));
+
+  // تعداد حرکات بر اساس سطح
+  const count = state.level === 'beginner' ? 4 : state.level === 'mid' ? 5 : 6;
+  // جلوگیری از تکراری‌شدن
+  const seen = new Set();
+  const chosen = [];
+  for (const k of list) {
+    if (seen.has(k)) continue;
+    seen.add(k);
+    chosen.push(exerciseTemplate(k, state.level));
+    if (chosen.length >= count) break;
+  }
+  return chosen;
+}
+
+function buildPlan() {
+  if (!state.goal) { go('s3'); qIndex = 0; renderQuestion(); return; }
+  if (!state.days.length) { go('s3'); qIndex = 2; renderQuestion(); return; }
+  if (!state.place) { go('s3'); qIndex = 3; renderQuestion(); return; }
+  if (!state.age) { go('s3'); qIndex = 4; renderQuestion(); return; }
+  if (!state.body) { go('s3'); qIndex = 5; renderQuestion(); return; }
+
+  state.dayIndex = 0;
+  renderPlan();
+  go('s4');
+}
+
+/* =========================================================
+   رندر برنامه
+   ========================================================= */
+function renderPlan() {
+  // تب‌های روز
+  const tabs = document.getElementById('day-tabs');
+  tabs.innerHTML = WEEK.map(d => {
+    const isTrain = state.days.includes(d);
+    const sel = WEEK[state.dayIndex] === d ? 'sel' : '';
+    return `<button class="day-tab ${sel} ${isTrain ? '' : 'rest'}"
+              onclick="selectDay(${WEEK.indexOf(d)})">${d}</button>`;
+  }).join('');
+
+  const day = WEEK[state.dayIndex];
+  const isTrain = state.days.includes(day);
+  const body = document.getElementById('plan-body');
+
+  if (!isTrain) {
+    body.innerHTML = `
+      <div class="rest-card">
+        <div class="big">🛌</div>
+        <div>روز استراحت</div>
+        <div style="font-size:.8rem;margin-top:8px;color:#555">بدن تو توی استراحت رشد می‌کنه</div>
+      </div>
+      ${renderTips()}`;
+    return;
+  }
+
+  // نوع روز رو چرخشی تعیین می‌کنیم
+  const trainDays = state.days;
+  const idxInTrain = trainDays.indexOf(day);
+  let dayType = state.body;
+  if (state.body === 'full') {
+    // اگه روزهای تمرین زیاد بود، تنوع بده
+    if (trainDays.length >= 3) {
+      const cycle = ['full','upper','lower'];
+      dayType = cycle[idxInTrain % 3];
+    }
+  }
+  const exs = pickExercises(dayType);
+
+  const typeLabel = { full:'کل بدن', upper:'بالاتنه', lower:'پایین‌تنه', core:'شکم و مرکز' }[dayType];
+
+  let html = `<div style="font-size:.85rem;color:#888;margin-bottom:14px">تمرکز امروز: <b style="color:#fff">${typeLabel}</b></div>`;
+  exs.forEach(e => {
+    html += `
+      <div class="exercise">
+        <div class="figure">${figureSVG(e.fig, e.hasDb)}</div>
+        <div class="ex-info">
+          <div class="ex-name">${e.name}</div>
+          <div class="ex-meta">${e.sets} ست × <b>${e.reps}</b> ${e.unit}
+            ${e.hasDb ? ' • با دمبل' : ' • بدون دمبل'}</div>
+        </div>
+      </div>`;
+  });
+  html += renderTips();
+  body.innerHTML = html;
+}
+
+function selectDay(i) {
+  state.dayIndex = i;
+  renderPlan();
+}
+
+/* =========================================================
+   آدمک خطی SVG
+   ========================================================= */
+function figureSVG(fig, hasDb) {
+  const db = hasDb ? dumbbell() : '';
+  // مختصات پایه: سر در (50,14)، بدن عمودی، دست‌ها و پاها خطوط
+  switch (fig) {
+    case 'squat':
+      return `<svg class="fig fig-squat" viewBox="0 0 100 120">
+        <g class="torso">
+          <circle class="head" cx="50" cy="16" r="7"/>
+          <line class="limb" x1="50" y1="23" x2="50" y2="58"/>
+        </g>
+        <g class="upper">
+          <line class="limb" x1="50" y1="34" x2="36" y2="46"/>
+          <line class="limb" x1="50" y1="34" x2="64" y2="46"/>
+          ${db ? `<line class="dumbbell" x1="36" y1="46" x2="36" y2="52"/>
+                  <line class="dumbbell" x1="64" y1="46" x2="64" y2="52"/>` : ''}
+        </g>
+        <g class="legs">
+          <line class="limb" x1="50" y1="58" x2="42" y2="82"/>
+          <line class="limb" x1="42" y1="82" x2="42" y2="100"/>
+          <line class="limb" x1="50" y1="58" x2="58" y2="82"/>
+          <line class="limb" x1="58" y1="82" x2="58" y2="100"/>
+        </g>
+      </svg>`;
+
+    case 'push':
+      return `<svg class="fig fig-push" viewBox="0 0 100 120">
+        <g class="torso">
+          <circle class="head" cx="50" cy="18" r="7"/>
+          <line class="limb" x1="50" y1="25" x2="50" y2="56"/>
+        </g>
+        <g class="arms">
+          <line class="limb" x1="50" y1="32" x2="34" y2="44"/>
+          <line class="limb" x1="34" y1="44" x2="34" y2="56"/>
+          <line class="limb" x1="50" y1="32" x2="66" y2="44"/>
+          <line class="limb" x1="66" y1="44" x2="66" y2="56"/>
+          ${db ? `<line class="dumbbell" x1="34" y1="56" x2="34" y2="62"/>
+                  <line class="dumbbell" x1="66" y1="56" x2="66" y2="62"/>` : ''}
+        </g>
+        <line class="limb" x1="50" y1="56" x2="42" y2="82"/>
+        <line class="limb" x1="42" y1="82" x2="42" y2="100"/>
+        <line class="limb" x1="50" y1="56" x2="58" y2="82"/>
+        <line class="limb" x1="58" y1="82" x2="58" y2="100"/>
+      </svg>`;
+
+    case 'overhead':
+      return `<svg class="fig fig-overhead" viewBox="0 0 100 120">
+        <g class="torso">
+          <circle class="head" cx="50" cy="18" r="7"/>
+          <line class="limb" x1="50" y1="25" x2="50" y2="58"/>
+        </g>
+        <g class="arms">
+          <line class="limb" x1="50" y1="32" x2="38" y2="22"/>
+          <line class="limb" x1="38" y1="22" x2="38" y2="12"/>
+          <line class="limb" x1="50" y1="32" x2="62" y2="22"/>
+          <line class="limb" x1="62" y1="22" x2="62" y2="12"/>
+          ${db ? `<line class="dumbbell" x1="38" y1="12" x2="38" y2="6"/>
+                  <line class="dumbbell" x1="62" y1="12" x2="62" y2="6"/>` : ''}
+        </g>
+        <line class="limb" x1="50" y1="58" x2="42" y2="82"/>
+        <line class="limb" x1="42" y1="82" x2="42" y2="100"/>
+        <line class="limb" x1="50" y1="58" x2="58" y2="82"/>
+        <line class="limb" x1="58" y1="82" x2="58" y2="100"/>
+      </svg>`;
+
+    case 'hinge':
+      return `<svg class="fig fig-hinge" viewBox="0 0 100 120">
+        <g class="torso">
+          <circle class="head" cx="50" cy="16" r="7"/>
+          <line class="limb" x1="50" y1="23" x2="50" y2="58"/>
+        </g>
+        <g class="upper">
+          <line class="limb" x1="50" y1="34" x2="36" y2="50"/>
+          <line class="limb" x1="36" y1="50" x2="36" y2="64"/>
+          <line class="limb" x1="50" y1="34" x2="64" y2="50"/>
+          <line class="limb" x1="64" y1="50" x2="64" y2="64"/>
+          ${db ? `<line class="dumbbell" x1="36" y1="64" x2="36" y2="70"/>
+                  <line class="dumbbell" x1="64" y1="64" x2="64" y2="70"/>` : ''}
+        </g>
+        <line class="limb" x1="50" y1="58" x2="42" y2="82"/>
+        <line class="limb" x1="42" y1="82" x2="42" y2="100"/>
+        <line class="limb" x1="50" y1="58" x2="58" y2="82"/>
+        <line class="limb" x1="58" y1="82" x2="58" y2="100"/>
+      </svg>`;
+
+    case 'crunch':
+      return `<svg class="fig fig-crunch" viewBox="0 0 100 120">
+        <g class="torso">
+          <circle class="head" cx="50" cy="16" r="7"/>
+          <line class="limb" x1="50" y1="23" x2="50" y2="58"/>
+        </g>
+        <g class="upper">
+          <line class="limb" x1="50" y1="34" x2="38" y2="44"/>
+          <line class="limb" x1="50" y1="34" x2="62" y2="44"/>
+        </g>
+        <line class="limb" x1="50" y1="58" x2="42" y2="82"/>
+        <line class="limb" x1="42" y1="82" x2="42" y2="100"/>
+        <line class="limb" x1="50" y1="58" x2="58" y2="82"/>
+        <line class="limb" x1="58" y1="82" x2="58" y2="100"/>
+      </svg>`;
+
+    case 'cardio':
+      return `<svg class="fig fig-cardio" viewBox="0 0 100 120">
+        <circle class="head" cx="50" cy="16" r="7"/>
+        <line class="limb torso" x1="50" y1="23" x2="50" y2="58"/>
+        <line class="limb larm" x1="50" y1="32" x2="38" y2="44"/>
+        <line class="limb rarm" x1="50" y1="32" x2="62" y2="44"/>
+        <line class="limb lleg" x1="50" y1="58" x2="44" y2="82"/>
+        <line class="limb" x1="44" y1="82" x2="44" y2="100"/>
+        <line class="limb rleg" x1="50" y1="58" x2="56" y2="82"/>
+        <line class="limb" x1="56" y1="82" x2="56" y2="100"/>
+      </svg>`;
+
+    case 'plank':
+      return `<svg class="fig fig-plank" viewBox="0 0 100 120">
+        <g class="whole">
+          <circle class="head" cx="28" cy="52" r="7"/>
+          <line class="limb" x1="34" y1="56" x2="78" y2="56"/>
+          <line class="limb" x1="38" y1="56" x2="38" y2="76"/>
+          <line class="limb" x1="38" y1="76" x2="38" y2="90"/>
+          <line class="limb" x1="78" y1="56" x2="88" y2="82"/>
+          <line class="limb" x1="88" y1="82" x2="88" y2="96"/>
+        </g>
+      </svg>`;
+  }
+  return '';
+}
+
+function dumbbell() {
+  return `<line class="dumbbell" x1="0" y1="0" x2="0" y2="0"/>`;
+}
+
+/* =========================================================
+   نکات خواب و تغذیه
+   ========================================================= */
+function renderTips() {
+  const age = state.age;
+  const sleep = age && age < 18 ? '۸ تا ۱۰ ساعت' : '۷ تا ۹ ساعت';
+  const protein = state.goal === 'muscle' ? '۱.۶ تا ۲ گرم به ازای هر کیلو وزن' : '۱.۲ تا ۱.۶ گرم به ازای هر کیلو وزن';
+  const water = '۲ تا ۳ لیتر در روز';
+  const meal = state.goal === 'fat'
+    ? 'کالری کمی کمتر از نیاز روزانه، پروتئین بالا'
+    : state.goal === 'muscle'
+      ? 'کالری کمی بیشتر از نیاز روزانه، پروتئین کافی'
+      : 'تغذیه‌ی متعادل و منظم';
+
+  return `
+    <div class="tips">
+      <h3>نکات خواب و تغذیه</h3>
+      <div class="tip"><span class="ic">😴</span><span>خواب شبانه: <b>${sleep}</b> — رشد عضله و ریکاوری همون‌جا اتفاق می‌افته.</span></div>
+      <div class="tip"><span class="ic">🥩</span><span>پروتئین: <b>${protein}</b> — بین وعده‌ها پخشش کن.</span></div>
+      <div class="tip"><span class="ic">💧</span><span>آب: <b>${water}</b> — قبل، وسط و بعد تمرین بنوش.</span></div>
+      <div class="tip"><span class="ic">🍽️</span><span>رژیم: <b>${meal}</b>.</span></div>
+      <div class="tip"><span class="ic">🔥</span><span>گرم‌کردن ۵ دقیقه‌ای قبل و کشش بعد از تمرین رو فراموش نکن.</span></div>
+    </div>`;
+}
+
+/* =========================================================
+   PWA: ثبت سرویس‌ورکر ساده (اختیاری، بدون فایل جدا)
+   ========================================================= */
+if ('serviceWorker' in navigator) {
+  // بدون فایل sw.js جدا، فقط یه تلاش بی‌ضرر
+  // اگه خواستی PWA کامل بشه، یه sw.js کنارش بذار
+}
+</script>
+</body>
+</html>
