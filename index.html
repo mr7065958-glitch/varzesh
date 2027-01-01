@@ -294,17 +294,21 @@ const CHECK_ITEMS = [
   { key:'shower',     lbl:'🚿 بعد از ۲ روز حمام رفتم' }
 ];
 
+/* ۱۱ حرکت سینه به ترتیب */
 const CHEST_EX = [
   { name:'پرش پروانه',      type:'time', val:30,  reps:'۳۰ ثانیه' },
   { name:'شنا صعودی',       type:'reps', val:16,  reps:'۱۶ تکرار' },
   { name:'شنا زانو',        type:'reps', val:12,  reps:'۱۲ تکرار' },
   { name:'شنا معمولی',      type:'reps', val:10,  reps:'۱۰ تکرار' },
   { name:'شنا دست باز',     type:'reps', val:10,  reps:'۱۰ تکرار' },
+  { name:'شنا صعودی',       type:'reps', val:12,  reps:'۱۲ تکرار' },
   { name:'شنا جعبه‌ای',     type:'reps', val:12,  reps:'۱۲ تکرار' },
+  { name:'شنا دست باز',     type:'reps', val:10,  reps:'۱۰ تکرار' },
   { name:'شنا هندو',        type:'reps', val:10,  reps:'۱۰ تکرار' },
   { name:'کشش کبری',        type:'time', val:20,  reps:'۲۰ ثانیه' },
   { name:'کشش سینه',        type:'time', val:20,  reps:'۲۰ ثانیه' }
 ];
+
 const CHEST_PREP_SEC = 15;
 const CHEST_REST_SEC = 20;
 
@@ -438,7 +442,7 @@ function renderPlan() {
   body.innerHTML = `
     <div class="card">
       <h3>🏋️ برنامه‌ی سینه</h3>
-      <p>۹ حرکت — ۱۵ ثانیه آماده‌سازی قبل از شروع، ۲۰ ثانیه استراحت بین حرکات.</p>
+      <p>۱۱ حرکت — ۱۵ ثانیه آماده‌سازی قبل از شروع، ۲۰ ثانیه استراحت بین حرکات.</p>
       <button class="btn blue full" onclick="startChestRun()" style="margin-top:14px">شروع</button>
     </div>
     <div class="card">
