@@ -22,233 +22,91 @@
   .screen.active { display: flex; }
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-  /* هدر */
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 8px 4px 16px;
-  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 8px 4px 16px; }
   .topbar h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
-  .streak {
-    display: flex; align-items: center; gap: 6px;
-    background: #1a1a1a; padding: 6px 12px; border-radius: 20px;
-    font-size: .8rem; color: #ff6b35;
-  }
+  .streak { display: flex; align-items: center; gap: 6px; background: #1a1a1a; padding: 6px 12px; border-radius: 20px; font-size: .8rem; color: #ff6b35; }
   .streak b { color: #fff; }
-  .back-btn {
-    background: transparent; border: 1.5px solid #333; color: #ccc;
-    padding: 8px 16px; border-radius: 12px; font-family: inherit;
-    font-size: .85rem; cursor: pointer;
-  }
+  .back-btn { background: transparent; border: 1.5px solid #333; color: #ccc; padding: 8px 16px; border-radius: 12px; font-family: inherit; font-size: .85rem; cursor: pointer; }
 
-  /* کارت‌ها */
-  .card {
-    background: #0e0e0e; border: 1px solid #1e1e1e;
-    border-radius: 16px; padding: 16px; margin-bottom: 12px;
-  }
+  .card { background: #0e0e0e; border: 1px solid #1e1e1e; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
   .card h3 { margin: 0 0 10px; font-size: 1rem; }
   .card p { margin: 0; color: #aaa; font-size: .88rem; line-height: 1.9; }
 
-  /* دکمه */
-  .btn {
-    background: #fff; color: #000; border: none;
-    padding: 14px 28px; border-radius: 14px;
-    font-size: 1rem; font-weight: 700; font-family: inherit;
-    cursor: pointer; transition: transform .15s;
-  }
+  .btn { background: #fff; color: #000; border: none; padding: 14px 28px; border-radius: 14px; font-size: 1rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: transform .15s; }
   .btn:active { transform: scale(.96); }
   .btn.blue { background: linear-gradient(90deg, #00c6ff, #0072ff); color: #fff; }
   .btn.ghost { background: transparent; color: #fff; border: 1.5px solid #444; }
   .btn.full { width: 100%; }
 
-  /* سوال‌ها */
-  .q-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
-  .q-sub { font-size: .85rem; color: #888; margin-bottom: 20px; }
-  .options { display: flex; flex-direction: column; gap: 12px; }
-  .opt {
-    background: #111; border: 1.5px solid #2a2a2a; color: #fff;
-    padding: 16px; border-radius: 14px; font-size: 1rem; font-family: inherit;
-    text-align: right; cursor: pointer; transition: all .15s;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .opt.sel { border-color: #fff; background: #1c1c1c; }
-  .opt .check { opacity: 0; font-weight: 900; }
-  .opt.sel .check { opacity: 1; }
-  .days-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .day-btn {
-    background: #111; border: 1.5px solid #2a2a2a; color: #fff;
-    padding: 14px 0; border-radius: 12px; font-family: inherit;
-    font-size: .95rem; cursor: pointer;
-  }
-  .day-btn.sel { background: #fff; color: #000; border-color: #fff; }
-  .input {
-    background: #111; border: 1.5px solid #2a2a2a; color: #fff;
-    padding: 14px; border-radius: 14px; font-size: 1rem; font-family: inherit;
-    text-align: center; width: 100%; outline: none;
-  }
-  .input:focus { border-color: #fff; }
-  .progress { display: flex; gap: 6px; margin-bottom: 24px; }
-  .progress i { flex: 1; height: 4px; border-radius: 2px; background: #222; transition: background .3s; }
-  .progress i.on { background: #fff; }
-  .nav-row { display: flex; gap: 12px; margin-top: 24px; }
-  .nav-row .btn { flex: 1; }
-
-  /* نوار پیشرفت هفته */
-  .progress-bar {
-    background: #111; border: 1px solid #222; border-radius: 14px;
-    padding: 14px; margin-bottom: 16px;
-  }
+  .progress-bar { background: #111; border: 1px solid #222; border-radius: 14px; padding: 14px; margin-bottom: 16px; }
   .progress-bar .row { display: flex; justify-content: space-between; font-size: .8rem; color: #888; margin-bottom: 8px; }
   .progress-bar .row b { color: #fff; }
   .progress-track { height: 8px; background: #222; border-radius: 4px; overflow: hidden; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, #00c6ff, #0072ff); border-radius: 4px; transition: width .5s; }
 
-  /* تب‌ها */
-  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab {
-    flex: 0 0 auto; background: #111; border: 1.5px solid #2a2a2a;
-    color: #bbb; padding: 8px 18px; border-radius: 20px;
-    font-family: inherit; font-size: .88rem; cursor: pointer;
-  }
-  .tab.sel { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
+  .check-row { display: flex; align-items: center; gap: 12px; background: #0e0e0e; border: 1px solid #1e1e1e; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; transition: all .15s; }
+  .check-row:active { transform: scale(.98); }
+  .check-row.on { border-color: #0072ff; }
+  .check-box { width: 24px; height: 24px; border-radius: 8px; border: 2px solid #333; display: flex; align-items: center; justify-content: center; font-size: .8rem; flex: 0 0 auto; }
+  .check-row.on .check-box { background: #0072ff; border-color: #0072ff; }
+  .check-row .lbl { font-size: .88rem; line-height: 1.6; }
 
-  /* کارت حرکت */
-  .ex-card {
-    display: flex; align-items: center; justify-content: space-between;
-    background: #0e0e0e; border: 1px solid #1e1e1e;
-    border-radius: 14px; padding: 14px; margin-bottom: 10px;
-  }
+  .ex-card { display: flex; align-items: center; justify-content: space-between; background: #0e0e0e; border: 1px solid #1e1e1e; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
   .ex-card .name { font-size: .98rem; font-weight: 700; margin-bottom: 4px; }
   .ex-card .meta { font-size: .8rem; color: #888; }
   .ex-card .meta b { color: #00c6ff; }
-  .ex-card .tag {
-    font-size: .7rem; background: #1a1a1a; color: #00c6ff;
-    padding: 3px 8px; border-radius: 8px; white-space: nowrap;
-  }
+  .ex-card .tag { font-size: .7rem; background: #1a1a1a; color: #00c6ff; padding: 3px 8px; border-radius: 8px; white-space: nowrap; }
 
-  /* تغذیه */
-  .meal {
-    display: flex; gap: 12px; padding: 12px 0;
-    border-bottom: 1px solid #1a1a1a;
-  }
+  .meal { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #1a1a1a; }
   .meal:last-child { border-bottom: none; }
   .meal .ic { font-size: 1.4rem; flex: 0 0 auto; }
   .meal .body { flex: 1; }
   .meal .title { font-weight: 700; font-size: .92rem; margin-bottom: 2px; }
   .meal .desc { font-size: .8rem; color: #999; line-height: 1.7; }
 
-  /* یادآور */
-  .reminder-row {
-    display: flex; align-items: center; justify-content: space-between;
-    background: #0e0e0e; border: 1px solid #1e1e1e;
-    border-radius: 14px; padding: 14px; margin-bottom: 10px;
-  }
+  .reminder-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #0e0e0e; border: 1px solid #1e1e1e; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
   .reminder-row .info { flex: 1; }
-  .reminder-row .title { font-weight: 700; font-size: .95rem; }
-  .reminder-row .sub { font-size: .78rem; color: #888; margin-top: 2px; }
-  .reminder-row input[type=time] {
-    background: #111; border: 1px solid #2a2a2a; color: #fff;
-    padding: 8px 10px; border-radius: 10px; font-family: inherit;
-    font-size: .85rem;
-  }
-  .switch {
-    width: 46px; height: 26px; border-radius: 13px; background: #333;
-    position: relative; cursor: pointer; transition: background .2s;
-    flex: 0 0 auto; margin-right: 10px;
-  }
-  .switch::after {
-    content: ''; position: absolute; top: 3px; right: 3px;
-    width: 20px; height: 20px; border-radius: 50%; background: #fff;
-    transition: transform .2s;
-  }
+  .reminder-row .title { font-weight: 700; font-size: .92rem; }
+  .reminder-row .sub { font-size: .75rem; color: #888; margin-top: 2px; }
+  .reminder-row input[type=time] { background: #111; border: 1px solid #2a2a2a; color: #fff; padding: 6px 8px; border-radius: 10px; font-family: inherit; font-size: .8rem; }
+  .switch { width: 46px; height: 26px; border-radius: 13px; background: #333; position: relative; cursor: pointer; transition: background .2s; flex: 0 0 auto; }
+  .switch::after { content: ''; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
   .switch.on { background: #0072ff; }
   .switch.on::after { transform: translateX(-20px); }
 
-  /* چک‌لیست */
-  .check-row {
-    display: flex; align-items: center; gap: 12px;
-    background: #0e0e0e; border: 1px solid #1e1e1e;
-    border-radius: 14px; padding: 14px; margin-bottom: 10px;
-    cursor: pointer;
-  }
-  .check-box {
-    width: 24px; height: 24px; border-radius: 8px;
-    border: 2px solid #333; display: flex; align-items: center;
-    justify-content: center; font-size: .8rem; flex: 0 0 auto;
-  }
-  .check-row.on .check-box { background: #0072ff; border-color: #0072ff; }
-  .check-row .lbl { font-size: .92rem; }
-
-  /* وزن */
   .weight-big { text-align: center; margin: 12px 0 20px; }
   .weight-big .num { font-size: 3rem; font-weight: 800; color: #00c6ff; }
   .weight-big .unit { font-size: 1rem; color: #888; }
-  .weight-chart {
-    display: flex; align-items: flex-end; justify-content: space-around;
-    height: 140px; background: #0c0c0c; border: 1px solid #1e1e1e;
-    border-radius: 14px; padding: 16px 12px 10px; margin-bottom: 20px;
-  }
+  .weight-chart { display: flex; align-items: flex-end; justify-content: space-around; height: 140px; background: #0c0c0c; border: 1px solid #1e1e1e; border-radius: 14px; padding: 16px 12px 10px; margin-bottom: 20px; }
   .weight-chart .bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
   .weight-chart .bar { width: 50%; background: linear-gradient(180deg, #00c6ff, #0072ff); border-radius: 4px 4px 0 0; min-height: 4px; }
   .weight-chart .day-lbl { font-size: .65rem; color: #666; }
 
+  .input { background: #111; border: 1.5px solid #2a2a2a; color: #fff; padding: 14px; border-radius: 14px; font-size: 1rem; font-family: inherit; text-align: center; width: 100%; outline: none; }
+  .input:focus { border-color: #fff; }
+
   /* آمار */
-  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-  .stat-card {
-    background: #0e0e0e; border: 1px solid #1e1e1e;
-    border-radius: 14px; padding: 16px; text-align: center;
-  }
-  .stat-card .num { font-size: 1.8rem; font-weight: 800; color: #0072ff; }
-  .stat-card .lbl { font-size: .78rem; color: #888; margin-top: 4px; }
+  .stat-section { margin-bottom: 22px; }
+  .stat-section h3 { margin: 0 0 10px; font-size: 1rem; }
+  .stat-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+  .stat-item .lbl { flex: 1; font-size: .85rem; color: #ccc; }
+  .stat-item .pct { font-size: .85rem; font-weight: 700; color: #0072ff; }
+  .stat-bar { height: 6px; background: #1a1a1a; border-radius: 3px; overflow: hidden; margin-bottom: 6px; }
+  .stat-bar .fill { height: 100%; background: linear-gradient(90deg, #00c6ff, #0072ff); border-radius: 3px; }
+  .stat-bar.miss .fill { background: linear-gradient(90deg, #ff6b35, #ff2d55); }
 
-  /* مدال */
-  .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .badge {
-    background: #0e0e0e; border: 1px solid #1e1e1e;
-    border-radius: 14px; padding: 14px 8px; text-align: center;
-    opacity: .35;
-  }
-  .badge.on { opacity: 1; border-color: #0072ff; }
-  .badge .ic { font-size: 1.8rem; }
-  .badge .lbl { font-size: .72rem; color: #aaa; margin-top: 4px; }
-
-  /* BMI */
-  .bmi-result {
-    text-align: center; padding: 20px;
-    background: #0e0e0e; border: 1px solid #1e1e1e; border-radius: 16px;
-  }
-  .bmi-result .num { font-size: 2.6rem; font-weight: 800; color: #00c6ff; }
-  .bmi-result .lbl { font-size: .9rem; color: #aaa; margin-top: 6px; }
-  .bmi-result .cat { font-size: .85rem; color: #fff; margin-top: 4px; }
-
-  /* ناوبری پایین */
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    display: flex; background: #0a0a0a; border-top: 1px solid #1e1e1e;
-    padding: 6px 0; z-index: 50;
-  }
-  .bottom-nav button {
-    flex: 1; background: transparent; border: none;
-    color: #666; font-family: inherit; font-size: .7rem;
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-    padding: 6px 0; cursor: pointer;
-  }
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #0a0a0a; border-top: 1px solid #1e1e1e; padding: 6px 0; z-index: 50; }
+  .bottom-nav button { flex: 1; background: transparent; border: none; color: #666; font-family: inherit; font-size: .7rem; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; cursor: pointer; }
   .bottom-nav button .ic { font-size: 1.3rem; }
   .bottom-nav button.sel { color: #0072ff; }
 
-  /* توست */
-  .toast {
-    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
-    background: #0072ff; color: #fff; padding: 12px 22px;
-    border-radius: 14px; font-size: .9rem; font-family: inherit;
-    z-index: 200; opacity: 0; transition: opacity .3s; pointer-events: none;
-  }
+  .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); background: #0072ff; color: #fff; padding: 12px 22px; border-radius: 14px; font-size: .9rem; font-family: inherit; z-index: 200; opacity: 0; transition: opacity .3s; pointer-events: none; }
   .toast.on { opacity: 1; }
 </style>
 </head>
 <body>
 
-<!-- ================= صفحه‌ی اصلی ================= -->
+<!-- ================= خانه ================= -->
 <div class="screen active" id="home">
   <div class="topbar">
     <h2>دفتر ورزش من</h2>
@@ -260,7 +118,7 @@
     <div class="progress-track"><div class="progress-fill" id="week-fill" style="width:0%"></div></div>
   </div>
 
-  <div class="card" id="daily-tip-card">
+  <div class="card">
     <h3>💡 نکته‌ی امروز</h3>
     <p id="daily-tip"></p>
   </div>
@@ -276,21 +134,13 @@
   </div>
 </div>
 
-<!-- ================= سوال‌ها ================= -->
-<div class="screen" id="setup">
-  <div class="progress" id="progress"></div>
-  <div id="q-box"></div>
-  <div class="nav-row" id="nav-row"></div>
-</div>
-
-<!-- ================= برنامه‌ی هفتگی ================= -->
+<!-- ================= برنامه ================= -->
 <div class="screen" id="plan">
   <div class="topbar">
     <button class="back-btn" onclick="go('home')">← برگشت</button>
-    <h2>برنامه‌ی هفتگی</h2>
-    <button class="back-btn" onclick="startSetup()">تغییر</button>
+    <h2>برنامه</h2>
+    <div style="width:70px"></div>
   </div>
-  <div class="tabs" id="plan-tabs"></div>
   <div id="plan-body"></div>
 </div>
 
@@ -311,24 +161,19 @@
     <h2>یادآورها</h2>
     <div style="width:70px"></div>
   </div>
-  <div style="font-size:.8rem;color:#888;margin-bottom:14px">
-    برای فعال شدن اعلان‌ها، اجازه‌ی نوتیفیکیشن رو به مرورگر بده.
-  </div>
+  <div style="font-size:.8rem;color:#888;margin-bottom:14px">برای فعال شدن اعلان‌ها، اجازه‌ی نوتیفیکیشن رو به مرورگر بده.</div>
   <div id="reminders-body"></div>
   <button class="btn full blue" onclick="requestNotif()" style="margin-top:14px">فعال‌سازی اعلان</button>
 </div>
 
-<!-- ================= وزن و پیشرفت ================= -->
+<!-- ================= وزن ================= -->
 <div class="screen" id="weight">
   <div class="topbar">
     <button class="back-btn" onclick="go('home')">← برگشت</button>
     <h2>وزن و پیشرفت</h2>
     <div style="width:70px"></div>
   </div>
-  <div class="weight-big">
-    <span class="num" id="weight-num">--</span>
-    <span class="unit">کیلوگرم</span>
-  </div>
+  <div class="weight-big"><span class="num" id="weight-num">--</span> <span class="unit">کیلوگرم</span></div>
   <div class="weight-chart" id="weight-chart"></div>
   <div style="display:flex;gap:10px;margin-bottom:14px">
     <input class="input" type="number" id="weight-input" placeholder="وزن جدید (kg)">
@@ -345,17 +190,23 @@
     <h2>آمار</h2>
     <div style="width:70px"></div>
   </div>
-  <div class="stat-grid">
-    <div class="stat-card"><div class="num" id="stat-days">0</div><div class="lbl">روزهای تمرین</div></div>
-    <div class="stat-card"><div class="num" id="stat-ex">0</div><div class="lbl">حرکات انجام‌شده</div></div>
-    <div class="stat-card"><div class="num" id="stat-water">0</div><div class="lbl">لیتر آب امروز</div></div>
-    <div class="stat-card"><div class="num" id="stat-weight">--</div><div class="lbl">وزن فعلی</div></div>
+
+  <div class="stat-section">
+    <h3>✅ ماموریت‌های انجام‌شده‌ی امروز</h3>
+    <div id="done-list"></div>
   </div>
 
-  <div style="font-size:.9rem;font-weight:700;margin:14px 4px 8px">🏅 مدال‌ها</div>
-  <div class="badges" id="badges"></div>
+  <div class="stat-section">
+    <h3>❌ ماموریت‌های انجام‌نشده‌ی امروز</h3>
+    <div id="miss-list"></div>
+  </div>
 
-  <button class="btn ghost full" onclick="resetAll()" style="margin-top:20px">پاک کردن همه‌ی داده‌ها</button>
+  <button class="btn blue full" onclick="showPeriodStats('week')">📊 آمار هفتگی</button>
+  <button class="btn full" onclick="showPeriodStats('month')" style="margin-top:8px">📊 آمار ماهانه</button>
+
+  <div id="period-stats" style="margin-top:18px"></div>
+
+  <button class="btn ghost full" onclick="resetAll()" style="margin-top:24px">پاک کردن همه‌ی داده‌ها</button>
 </div>
 
 <!-- ================= BMI ================= -->
@@ -370,10 +221,10 @@
     <input class="input" type="number" id="bmi-weight" placeholder="وزن (کیلوگرم)">
     <button class="btn blue full" onclick="calcBMI()">محاسبه</button>
   </div>
-  <div class="bmi-result" id="bmi-result" style="display:none">
-    <div class="num" id="bmi-num">--</div>
-    <div class="lbl">شاخص توده‌ی بدنی</div>
-    <div class="cat" id="bmi-cat"></div>
+  <div class="card" id="bmi-result" style="display:none;text-align:center">
+    <div class="num" id="bmi-num" style="font-size:2.6rem;font-weight:800;color:#00c6ff">--</div>
+    <div class="lbl" style="font-size:.9rem;color:#aaa;margin-top:6px">شاخص توده‌ی بدنی</div>
+    <div class="cat" id="bmi-cat" style="font-size:.85rem;color:#fff;margin-top:4px"></div>
   </div>
 </div>
 
@@ -382,7 +233,7 @@
   <button class="sel" data-nav="home" onclick="go('home')"><span class="ic">🏠</span>خانه</button>
   <button data-nav="plan" onclick="go('plan')"><span class="ic">🗓</span>برنامه</button>
   <button data-nav="nutrition" onclick="go('nutrition')"><span class="ic">🍎</span>تغذیه</button>
-  <button data-nav="weight" onclick="go('weight')"><span class="ic">⚖️</span>وزن</button>
+  <button data-nav="reminders" onclick="go('reminders')"><span class="ic">🔔</span>یادآور</button>
   <button data-nav="stats" onclick="go('stats')"><span class="ic">📊</span>آمار</button>
 </div>
 
@@ -393,19 +244,13 @@
    وضعیت و ذخیره‌سازی
    ========================================================= */
 const DEFAULT_STATE = {
-  goal: null, level: null, days: [], place: null, age: null, body: null,
+  goal: null, level: null, days: [], place: null, age: null,
   weight: null, height: null,
-  weights: [],           // [{date, kg}]
-  daysDone: [],          // ['2025-01-01', ...]
-  totalEx: 0,
-  waterToday: 0,
-  waterDate: '',
-  checks: {},            // { '2025-01-01': ['water','sleep','train','food','walk'] }
+  weights: [],
+  daysDone: [],
+  checks: {},          // { '2025-01-01': ['water','sleep',...] }
   reminders: {
-    workout: { on:false, time:'20:00' },
-    water:   { on:false, time:'10:00' },
-    sleep:   { on:false, time:'23:00' },
-    meal:    { on:false, time:'12:30' }
+    water: { on:false, startHour:7, endHour:23, intervalHours:2 }
   },
   notifGranted: false
 };
@@ -414,190 +259,90 @@ let state = JSON.parse(localStorage.getItem('vw_state') || 'null') || structured
 function save() { localStorage.setItem('vw_state', JSON.stringify(state)); }
 
 /* =========================================================
-   دیتا: حرکات (فقط نام و مشخصات، بدون آدمک)
+   چک‌لیست ۱۶ موردی
+   ========================================================= */
+const CHECK_ITEMS = [
+  { key:'robot',      lbl:'⌨️🖱 تست ربات رو انجام دادم' },
+  { key:'trade',      lbl:'🎬 آموزش ترید رو دیدم' },
+  { key:'tp',         lbl:'📡 TP' },
+  { key:'brush',      lbl:'🪥 مسواک و نخ دندان قبل خواب زدم' },
+  { key:'meditate',   lbl:'🧘🏻‍♂️ مدیتیشن قبل خواب کردم (۱۵ دقیقه)' },
+  { key:'rene',       lbl:'🎬 آموزش‌های رنه سینانی رو دیدم' },
+  { key:'insta',      lbl:'📷 از اینستاگرام کم استفاده کردم (۱ ساعت)' },
+  { key:'book',       lbl:'📚 ۲ صفحه کتاب خوندم' },
+  { key:'cash',       lbl:'💵 CASH' },
+  { key:'water',      lbl:'💧 ۸ لیوان آب خوردم' },
+  { key:'sleep',      lbl:'😴 ساعت ۱۲ یا ۱ شب خوابیدم' },
+  { key:'wake',       lbl:'⏰ ساعت ۷ یا ۸ صبح بیدار شدم' },
+  { key:'nosugar',    lbl:'🚫🍬 شکر و قندیجات مصرف نکردم (خیلی کم)' },
+  { key:'walk',       lbl:'🚶 روز استراحت، ۲ ساعت پیاده‌روی کردم (۶ تا ۸ عصر)' },
+  { key:'bread',      lbl:'🍞 امروز رفتم نون خریدم' },
+  { key:'shower',     lbl:'🚿 بعد از ۲ روز حمام رفتم' }
+];
+
+/* =========================================================
+   دیتا: حرکات سینه
    ========================================================= */
 const EX = {
-  pushup:      { name:'شنا',              sets:3, reps:'۱۰-۱۲', rest:'۶۰ ثانیه', tip:'بدن صاف، سینه نزدیک زمین' },
   kneePushup:  { name:'شنا زانو',         sets:3, reps:'۱۰-۱۲', rest:'۶۰ ثانیه', tip:'روی زانو، بدن صاف' },
-  widePushup:  { name:'شنا دست باز',      sets:3, reps:'۱۰-۱۲', rest:'۶۰ ثانیه', tip:'دست‌ها بازتر از شانه' },
-  inclinePush: { name:'شنا شیب‌دار',      sets:3, reps:'۱۰-۱۲', rest:'۶۰ ثانیه', tip:'دست روی سطح بلندتر' },
-  benchPress:  { name:'پرس سینه دمبل',    sets:3, reps:'۱۰',    rest:'۹۰ ثانیه', tip:'آرنج نزدیک بدن، کنترل‌شده' },
-  fly:         { name:'فلای سینه',        sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'دست باز، دمبل‌ها به هم نزدیک' },
-
-  crunch:      { name:'کرانچ',            sets:3, reps:'۱۵',    rest:'۴۵ ثانیه', tip:'شکم منقبض، گردن آزاد' },
-  legRaise:    { name:'بالا آوردن پا',    sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'کمر چسبیده به زمین' },
-  plank:       { name:'پلانک',            sets:3, reps:'۳۰ ثانیه', rest:'۶۰ ثانیه', tip:'بدن صاف، شکم منقبض' },
-  sidePlank:   { name:'پلانک پهلو',       sets:3, reps:'۲۵ ثانیه', rest:'۶۰ ثانیه', tip:'بدن صاف، لگن بالا' },
-  bicycle:     { name:'کرانچ دوچرخه',     sets:3, reps:'۱۴',    rest:'۴۵ ثانیه', tip:'آرنج به زانوی مخالف' },
-  russianTwist:{ name:'چرخش روسی',        sets:3, reps:'۱۴',    rest:'۴۵ ثانیه', tip:'چرخش کنترل‌شده' },
-  mountainClimber:{ name:'کوهنورد',       sets:3, reps:'۳۰ ثانیه', rest:'۴۵ ثانیه', tip:'لگن ثابت، سرعت متوسط' },
-
-  bicepCurl:   { name:'جلو بازو دمبل',    sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'آرنج ثابت، کنترل‌شده' },
-  hammerCurl:  { name:'چکشی دمبل',        sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'دمبل عمودی' },
-  tricepDip:   { name:'پشت بازو دیپ',     sets:3, reps:'۱۰',    rest:'۶۰ ثانیه', tip:'آرنج نزدیک بدن' },
-  tricepExt:   { name:'پشت بازو دمبل',    sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'آرنج ثابت' },
-  diamondPush: { name:'شنا الماسی',       sets:3, reps:'۱۰',    rest:'۶۰ ثانیه', tip:'دست‌ها الماسی' },
-  chinUp:      { name:'بارفیکس',          sets:3, reps:'۶-۸',   rest:'۹۰ ثانیه', tip:'بدن کنترل‌شده' },
-
-  shoulderPress:{ name:'پرس سرشانه',      sets:3, reps:'۱۰',    rest:'۹۰ ثانیه', tip:'کمر صاف، کنترل‌شده' },
-  pikePushup:  { name:'پایک پوش‌آپ',      sets:3, reps:'۸',     rest:'۹۰ ثانیه', tip:'بدن V شکل' },
-  lateralRaise:{ name:'نشر از پهلو',      sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'بدون تاب' },
-  frontRaise:  { name:'نشر از جلو',       sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'کنترل‌شده' },
-  rearDelt:    { name:'نشر خم',           sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'خم شده، بدون تاب' },
-  shrug:       { name:'شراگ',             sets:3, reps:'۱۴',    rest:'۶۰ ثانیه', tip:'شانه به گوش' },
-
-  squat:       { name:'اسکوات',           sets:3, reps:'۱۲',    rest:'۹۰ ثانیه', tip:'زانو عقب، سینه بالا' },
-  lunge:       { name:'لانج',             sets:3, reps:'۱۰',    rest:'۹۰ ثانیه', tip:'زانو ۹۰ درجه' },
-  calfRaise:   { name:'ساق پا',           sets:3, reps:'۱۵',    rest:'۴۵ ثانیه', tip:'کنترل‌شده' },
-  gluteBridge: { name:'پل باسن',          sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'لگن بالا، شکم منقبض' },
-  sumoSquat:   { name:'اسکوات سومو',      sets:3, reps:'۱۲',    rest:'۹۰ ثانیه', tip:'پاها باز، پنجه بیرون' },
-  jumpSquat:   { name:'اسکوات پرشی',      sets:3, reps:'۱۰',    rest:'۹۰ ثانیه', tip:'پرش انفجاری' },
-  deadlift:    { name:'ددلیفت',           sets:3, reps:'۸',     rest:'۹۰ ثانیه', tip:'کمر صاف، لگن عقب' },
-
-  row:         { name:'روئینگ دمبل',      sets:3, reps:'۱۰',    rest:'۹۰ ثانیه', tip:'کمر صاف، دمبل به شکم' },
-  superman:    { name:'سوپرمن',           sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'دست و پا همزمان بالا' },
-  latPulldown: { name:'زیر بغل',          sets:3, reps:'۱۰',    rest:'۹۰ ثانیه', tip:'میله تا سینه' },
-  reverseFly:  { name:'نشر معکوس',        sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'خم شده، دست باز' },
-  facePull:    { name:'فیس پول',          sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'نوار به سمت صورت' },
-
-  sideBend:    { name:'خم پهلو دمبل',     sets:3, reps:'۱۴',    rest:'۴۵ ثانیه', tip:'بدون تاب، آرام' },
-  woodchopper: { name:'تبرها',            sets:3, reps:'۱۲',    rest:'۴۵ ثانیه', tip:'حرکت چرخشی کنترل‌شده' },
-  hangingKnee: { name:'بالا آوردن زانو',  sets:3, reps:'۱۲',    rest:'۶۰ ثانیه', tip:'آویزون، کنترل‌شده' },
-
-  jumpingJack: { name:'جامپینگ جک',       sets:3, reps:'۴۵ ثانیه', rest:'۳۰ ثانیه', tip:'سرعت متوسط' },
-  burpee:      { name:'برپی',             sets:3, reps:'۸',     rest:'۹۰ ثانیه', tip:'کنترل‌شده' },
-  runInPlace:  { name:'دویدن درجا',       sets:3, reps:'۴۵ ثانیه', rest:'۳۰ ثانیه', tip:'سرعت متوسط' },
-  highKnees:   { name:'زانو بلند',        sets:3, reps:'۳۰ ثانیه', rest:'۴۵ ثانیه', tip:'زانو تا سطح لگن' }
+  inclinePush: { name:'شنا شیب‌دار',       sets:3, reps:'۱۰-۱۲', rest:'۶۰ ثانیه', tip:'دست روی سطح بلندتر' },
+  widePushup:  { name:'شنا دست باز',       sets:3, reps:'۱۰-۱۲', rest:'۶۰ ثانیه', tip:'دست‌ها بازتر از شانه' },
+  pushup:      { name:'شنا',               sets:3, reps:'۱۰-۱۲', rest:'۶۰ ثانیه', tip:'بدن صاف، سینه نزدیک زمین' },
+  diamondPush: { name:'شنا الماسی',        sets:3, reps:'۸-۱۰',  rest:'۶۰ ثانیه', tip:'دست‌ها الماسی' },
+  plank:       { name:'پلانک',             sets:3, reps:'۳۰ ثانیه', rest:'۶۰ ثانیه', tip:'بدن صاف، شکم منقبض' }
 };
 
-/* =========================================================
-   دیتا: برنامه‌ی هر ناحیه
-   ========================================================= */
-const PLANS = {
-  chest: {
-    label: 'سینه',
-    levels: [
-      { name:'مبتدی',   stars:1, ex:['kneePushup','inclinePush','widePushup','pushup','plank'] },
-      { name:'متوسط',   stars:2, ex:['pushup','widePushup','benchPress','fly','crunch','plank'] },
-      { name:'پیشرفته', stars:3, ex:['benchPress','pushup','widePushup','fly','diamondPush','plank','burpee'] }
-    ]
-  },
-  abs: {
-    label: 'شکم',
-    levels: [
-      { name:'مبتدی',   stars:1, ex:['crunch','plank','legRaise','russianTwist','mountainClimber'] },
-      { name:'متوسط',   stars:2, ex:['crunch','bicycle','legRaise','plank','sidePlank','russianTwist','mountainClimber'] },
-      { name:'پیشرفته', stars:3, ex:['bicycle','legRaise','plank','sidePlank','russianTwist','hangingKnee','mountainClimber','burpee'] }
-    ]
-  },
-  arm: {
-    label: 'بازو',
-    levels: [
-      { name:'مبتدی',   stars:1, ex:['bicepCurl','tricepDip','hammerCurl','diamondPush','plank'] },
-      { name:'متوسط',   stars:2, ex:['bicepCurl','hammerCurl','tricepDip','tricepExt','diamondPush','chinUp','pushup'] },
-      { name:'پیشرفته', stars:3, ex:['bicepCurl','hammerCurl','tricepDip','tricepExt','diamondPush','chinUp','pushup','burpee'] }
-    ]
-  },
-  shoulder: {
-    label: 'سرشانه',
-    levels: [
-      { name:'مبتدی',   stars:1, ex:['shoulderPress','lateralRaise','frontRaise','shrug','plank'] },
-      { name:'متوسط',   stars:2, ex:['shoulderPress','pikePushup','lateralRaise','frontRaise','rearDelt','shrug','pushup'] },
-      { name:'پیشرفته', stars:3, ex:['shoulderPress','pikePushup','lateralRaise','frontRaise','rearDelt','shrug','pushup','burpee'] }
-    ]
-  },
-  leg: {
-    label: 'پا',
-    levels: [
-      { name:'مبتدی',   stars:1, ex:['squat','lunge','calfRaise','gluteBridge','plank'] },
-      { name:'متوسط',   stars:2, ex:['squat','lunge','sumoSquat','deadlift','calfRaise','gluteBridge','jumpSquat'] },
-      { name:'پیشرفته', stars:3, ex:['squat','lunge','sumoSquat','deadlift','jumpSquat','calfRaise','gluteBridge','burpee'] }
-    ]
-  },
-  back: {
-    label: 'کول',
-    levels: [
-      { name:'مبتدی',   stars:1, ex:['superman','row','reverseFly','plank','shrug'] },
-      { name:'متوسط',   stars:2, ex:['row','superman','reverseFly','latPulldown','facePull','chinUp','plank'] },
-      { name:'پیشرفته', stars:3, ex:['row','superman','reverseFly','latPulldown','facePull','chinUp','deadlift','plank'] }
-    ]
-  },
-  side: {
-    label: 'پهلو',
-    levels: [
-      { name:'مبتدی',   stars:1, ex:['sideBend','sidePlank','russianTwist','plank','mountainClimber'] },
-      { name:'متوسط',   stars:2, ex:['sideBend','woodchopper','sidePlank','russianTwist','bicycle','mountainClimber','hangingKnee'] },
-      { name:'پیشرفته', stars:3, ex:['sideBend','woodchopper','sidePlank','russianTwist','bicycle','hangingKnee','mountainClimber','burpee'] }
-    ]
-  }
-};
+const CHEST_PLANS = [
+  { name:'مبتدی',   stars:1, ex:['kneePushup','inclinePush','widePushup','pushup','plank'] },
+  { name:'متوسط',   stars:2, ex:['pushup','widePushup','diamondPush','plank'] },
+  { name:'پیشرفته', stars:3, ex:['pushup','widePushup','diamondPush','plank'] }
+];
 
 /* =========================================================
-   دیتا: راهنمای تغذیه
+   تغذیه
    ========================================================= */
 const NUTRITION = {
   muscle: {
-    title: 'تغذیه برای حجم (عضله‌سازی)',
-    summary: 'هدف: کالری کمی بیشتر از نیاز روزانه + پروتئین بالا. افزایش وزن تدریجی ۰.۳ تا ۰.۵ کیلو در هفته.',
-    meals: [
-      { ic:'🍳', title:'صبحانه', desc:'تخم‌مرغ (۲-۳ عدد) + نان سبوس‌دار + پنیر + گردو + چای کم‌رنگ' },
-      { ic:'🥛', title:'میان‌وعده‌ی صبح', desc:'شیر یا ماست + موز + خرما یا مغزها' },
-      { ic:'🍚', title:'ناهار', desc:'برنج یا نان + مرغ/گوشت/ماهی + سالاد + ماست' },
-      { ic:'🥤', title:'قبل تمرین', desc:'میوه (موز/خرما) + کمی پروتئین (شیر یا تخم‌مرغ)' },
-      { ic:'🍗', title:'بعد تمرین', desc:'پروتئین (مرغ/تخم‌مرغ/شیر) + کربوهیدرات (برنج/نان/سیب‌زمینی)' },
-      { ic:'🍲', title:'شام', desc:'پروتئین + سبزیجات + کربوهیدرات کم' }
+    title:'تغذیه برای حجم (عضله‌سازی)',
+    summary:'کالری کمی بیشتر از نیاز روزانه + پروتئین بالا. افزایش وزن تدریجی ۰.۳ تا ۰.۵ کیلو در هفته.',
+    meals:[
+      {ic:'🍳',title:'صبحانه',desc:'تخم‌مرغ (۲-۳ عدد) + نان سبوس‌دار + پنیر + گردو + چای کم‌رنگ'},
+      {ic:'🥛',title:'میان‌وعده صبح',desc:'شیر یا ماست + موز + خرما یا مغزها'},
+      {ic:'🍚',title:'ناهار',desc:'برنج یا نان + مرغ/گوشت/ماهی + سالاد + ماست'},
+      {ic:'🥤',title:'قبل تمرین',desc:'میوه (موز/خرما) + کمی پروتئین'},
+      {ic:'🍗',title:'بعد تمرین',desc:'پروتئین (مرغ/تخم‌مرغ/شیر) + کربوهیدرات'},
+      {ic:'🍲',title:'شام',desc:'پروتئین + سبزیجات + کربوهیدرات کم'}
     ],
-    tips: [
-      'پروتئین: ۱.۶ تا ۲ گرم به ازای هر کیلو وزن بدن',
-      'کربوهیدرات: ۴ تا ۶ گرم به ازای هر کیلو وزن',
-      'چربی سالم: آووکادو، روغن زیتون، مغزها',
-      'آب: ۲.۵ تا ۳ لیتر در روز',
-      'خواب: ۷ تا ۹ ساعت — رشد عضله در خواب اتفاق می‌افته'
-    ]
+    tips:['پروتئین: ۱.۶ تا ۲ گرم به ازای هر کیلو وزن','کربوهیدرات: ۴ تا ۶ گرم به ازای هر کیلو','چربی سالم: آووکادو، روغن زیتون، مغزها','آب: ۲.۵ تا ۳ لیتر در روز','خواب: ۷ تا ۹ ساعت']
   },
   fat: {
-    title: 'تغذیه برای چربی‌سوزی',
-    summary: 'هدف: کالری کمی کمتر از نیاز روزانه + پروتئین بالا + فیبر زیاد. کاهش وزن تدریجی ۰.۵ تا ۱ کیلو در هفته.',
-    meals: [
-      { ic:'🍳', title:'صبحانه', desc:'تخم‌مرغ آب‌پز + سبزیجات + نان سبوس‌دار کم' },
-      { ic:'🥗', title:'میان‌وعده', desc:'میوه‌ی کم‌قند (سیب/پرتقال) + ماست کم‌چرب' },
-      { ic:'🍚', title:'ناهار', desc:'پروتئین کم‌چرب (مرغ/ماهی) + سالاد بزرگ + کمی برنج' },
-      { ic:'🥤', title:'قبل تمرین', desc:'قهوه یا چای + کمی میوه' },
-      { ic:'🍗', title:'بعد تمرین', desc:'پروتئین + سبزیجات' },
-      { ic:'🍲', title:'شام', desc:'پروتئین + سبزیجات، بدون کربوهیدرات سنگین' }
+    title:'تغذیه برای چربی‌سوزی',
+    summary:'کالری کمی کمتر از نیاز روزانه + پروتئین بالا + فیبر زیاد. کاهش وزن تدریجی ۰.۵ تا ۱ کیلو در هفته.',
+    meals:[
+      {ic:'🍳',title:'صبحانه',desc:'تخم‌مرغ آب‌پز + سبزیجات + نان سبوس‌دار کم'},
+      {ic:'🥗',title:'میان‌وعده',desc:'میوه کم‌قند (سیب/پرتقال) + ماست کم‌چرب'},
+      {ic:'🍚',title:'ناهار',desc:'پروتئین کم‌چرب (مرغ/ماهی) + سالاد بزرگ + کمی برنج'},
+      {ic:'🥤',title:'قبل تمرین',desc:'قهوه یا چای + کمی میوه'},
+      {ic:'🍗',title:'بعد تمرین',desc:'پروتئین + سبزیجات'},
+      {ic:'🍲',title:'شام',desc:'پروتئین + سبزیجات، بدون کربوهیدرات سنگین'}
     ],
-    tips: [
-      'پروتئین: ۱.۶ تا ۲ گرم به ازای هر کیلو وزن — حفظ عضله',
-      'فیبر: سبزیجات، سالاد، غلات کامل',
-      'آب: ۲.۵ تا ۳ لیتر در روز — قبل از غذا',
-      'کاهش کالری تدریجی — رژیم سخت جواب نمی‌ده',
-      'خواب: ۷ تا ۹ ساعت — کم‌خوابی اشتها رو زیاد می‌کنه'
-    ]
+    tips:['پروتئین: ۱.۶ تا ۲ گرم به ازای هر کیلو — حفظ عضله','فیبر: سبزیجات، سالاد، غلات کامل','آب: ۲.۵ تا ۳ لیتر در روز','کاهش کالری تدریجی — رژیم سخت جواب نمی‌ده','خواب: ۷ تا ۹ ساعت']
   },
   fit: {
-    title: 'تغذیه برای سلامت اندام',
-    summary: 'هدف: تغذیه‌ی متعادل، بدون محدودیت شدید، برای حفظ سلامت و انرژی روزانه.',
-    meals: [
-      { ic:'🍳', title:'صبحانه', desc:'تخم‌مرغ یا پنیر + نان سبوس‌دار + سبزیجات + چای' },
-      { ic:'🥛', title:'میان‌وعده', desc:'میوه + مغزها یا ماست' },
-      { ic:'🍚', title:'ناهار', desc:'برنج/نان + پروتئین + سبزیجات + ماست' },
-      { ic:'🥤', title:'قبل تمرین', desc:'میوه یا خرما' },
-      { ic:'🍗', title:'بعد تمرین', desc:'پروتئین + کربوهیدرات' },
-      { ic:'🍲', title:'شام', desc:'پروتئین + سبزیجات + کربوهیدرات سبک' }
+    title:'تغذیه برای سلامت اندام',
+    summary:'تغذیه‌ی متعادل، بدون محدودیت شدید، برای حفظ سلامت و انرژی روزانه.',
+    meals:[
+      {ic:'🍳',title:'صبحانه',desc:'تخم‌مرغ یا پنیر + نان سبوس‌دار + سبزیجات + چای'},
+      {ic:'🥛',title:'میان‌وعده',desc:'میوه + مغزها یا ماست'},
+      {ic:'🍚',title:'ناهار',desc:'برنج/نان + پروتئین + سبزیجات + ماست'},
+      {ic:'🥤',title:'قبل تمرین',desc:'میوه یا خرما'},
+      {ic:'🍗',title:'بعد تمرین',desc:'پروتئین + کربوهیدرات'},
+      {ic:'🍲',title:'شام',desc:'پروتئین + سبزیجات + کربوهیدرات سبک'}
     ],
-    tips: [
-      'پروتئین: ۱.۲ تا ۱.۶ گرم به ازای هر کیلو وزن',
-      'میوه و سبزیجات: روزانه ۵ واحد',
-      'آب: ۲ تا ۲.۵ لیتر در روز',
-      'غلات کامل و چربی سالم',
-      'خواب: ۷ تا ۹ ساعت'
-    ]
+    tips:['پروتئین: ۱.۲ تا ۱.۶ گرم به ازای هر کیلو','میوه و سبزیجات: روزانه ۵ واحد','آب: ۲ تا ۲.۵ لیتر در روز','غلات کامل و چربی سالم','خواب: ۷ تا ۹ ساعت']
   }
 };
 
-/* =========================================================
-   نکات روزانه
-   ========================================================= */
 const DAILY_TIPS = [
   'قبل تمرین ۵ دقیقه گرم کن، بعدش ۵ دقیقه کشش.',
   'آب کافی می‌تونه عملکرد ورزشی‌ات رو تا ۲۰٪ بهتر کنه.',
@@ -605,7 +350,7 @@ const DAILY_TIPS = [
   'پروتئین رو بین وعده‌ها پخش کن، نه یک‌جا.',
   'کم‌خوری زیاد باعث کاهش عضله می‌شه، نه چربی.',
   'تمرین منظم مهم‌تر از تمرین شدیده.',
-  'استراحت بین ست‌ها رو رعایت کن، نه کمتر نه بیشتر.',
+  'استراحت بین ست‌ها رو رعایت کن.',
   'سبزیجات سبز تیره، ویتامین‌ها و مواد معدنی بدن رو تأمین می‌کنن.',
   'صبحانه‌ی پروتئینی، اشتها رو کنترل می‌کنه.',
   'بعد از تمرین، ۳۰ تا ۶۰ دقیقه فرصت طلایی تغذیه‌ست.',
@@ -639,129 +384,22 @@ function toast(msg) {
 }
 
 /* =========================================================
-   سوال‌ها
-   ========================================================= */
-const QUESTIONS = [
-  { key:'goal', title:'هدفت چیه؟', sub:'بر اساس هدف، تغذیه و برنامه تنظیم می‌شه', type:'single',
-    options:[ {v:'muscle',t:'حجم (عضله‌سازی)'}, {v:'fat',t:'چربی‌سوزی'}, {v:'fit',t:'سلامت اندام'} ] },
-  { key:'level', title:'سابقه‌ی تمرینت چقدره؟', sub:'شدت برنامه رو تنظیم می‌کنیم', type:'single',
-    options:[ {v:'beginner',t:'تازه‌کار'}, {v:'mid',t:'متوسط'}, {v:'pro',t:'حرفه‌ای'} ] },
-  { key:'days', title:'کدوم روزهای هفته تمرین می‌کنی؟', sub:'می‌تونی چند تا انتخاب کنی', type:'multi',
-    options: ['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'].map(d => ({v:d, t:d})) },
-  { key:'place', title:'کجا تمرین می‌کنی؟', sub:'با دمبل یا بدون دمبل', type:'single',
-    options:[ {v:'gym',t:'باشگاه (با دمبل)'}, {v:'home',t:'خانه (بدون دمبل)'} ] },
-  { key:'age', title:'چند سالته؟', sub:'برای تنظیم شدت و نکات', type:'age' },
-  { key:'body', title:'کدوم قسمت بدن برات مهم‌تره؟', sub:'تمرکز برنامه رو روش می‌ذاریم', type:'single',
-    options:[ {v:'full',t:'کل بدن'}, {v:'upper',t:'بالاتنه'}, {v:'lower',t:'پایین‌تنه'}, {v:'core',t:'شکم و مرکز بدن'} ] }
-];
-
-let qIndex = 0;
-
-function startSetup() {
-  qIndex = 0;
-  renderQuestion();
-  go('setup');
-}
-
-function renderProgress() {
-  document.getElementById('progress').innerHTML =
-    QUESTIONS.map((_, i) => `<i class="${i <= qIndex ? 'on' : ''}"></i>`).join('');
-}
-
-function renderQuestion() {
-  renderProgress();
-  const q = QUESTIONS[qIndex];
-  const box = document.getElementById('q-box');
-  let html = `<div class="q-title">${q.title}</div><div class="q-sub">${q.sub}</div>`;
-
-  if (q.type === 'single') {
-    html += '<div class="options">';
-    q.options.forEach(o => {
-      const sel = state[q.key] === o.v ? 'sel' : '';
-      html += `<button class="opt ${sel}" onclick="pick('${q.key}','${o.v}',this)">
-                 <span>${o.t}</span><span class="check">✓</span></button>`;
-    });
-    html += '</div>';
-  } else if (q.type === 'multi') {
-    html += '<div class="days-grid">';
-    q.options.forEach(o => {
-      const sel = (state.days || []).includes(o.v) ? 'sel' : '';
-      html += `<button class="day-btn ${sel}" onclick="toggleDay('${o.v}',this)">${o.t}</button>`;
-    });
-    html += '</div>';
-  } else if (q.type === 'age') {
-    html += `<input class="input" id="age-input" type="number" inputmode="numeric"
-              placeholder="مثلاً ۲۵" value="${state.age ?? ''}" oninput="state.age = this.value">`;
-  }
-  box.innerHTML = html;
-
-  const nav = document.getElementById('nav-row');
-  let navHtml = '';
-  if (qIndex > 0) navHtml += `<button class="btn ghost" onclick="prevQ()">قبلی</button>`;
-  if (qIndex < QUESTIONS.length - 1) navHtml += `<button class="btn blue" onclick="nextQ()">بعدی</button>`;
-  else navHtml += `<button class="btn blue" onclick="finishSetup()">ذخیره و شروع</button>`;
-  nav.innerHTML = navHtml;
-}
-
-function pick(key, val, el) {
-  state[key] = val;
-  el.parentElement.querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
-  el.classList.add('sel');
-  setTimeout(nextQ, 150);
-}
-function toggleDay(day, el) {
-  if (!state.days) state.days = [];
-  const i = state.days.indexOf(day);
-  if (i > -1) { state.days.splice(i, 1); el.classList.remove('sel'); }
-  else { state.days.push(day); el.classList.add('sel'); }
-}
-function nextQ() {
-  const q = QUESTIONS[qIndex];
-  if (q.type === 'multi' && (!state.days || state.days.length === 0)) { toast('حداقل یه روز انتخاب کن'); return; }
-  if (q.type === 'age') {
-    const a = parseInt(state.age, 10);
-    if (!a || a < 10 || a > 99) { toast('سن درست وارد کن'); return; }
-    state.age = a;
-  }
-  if (q.type === 'single' && !state[q.key]) { toast('یه گزینه انتخاب کن'); return; }
-  if (qIndex < QUESTIONS.length - 1) { qIndex++; renderQuestion(); }
-}
-function prevQ() { if (qIndex > 0) { qIndex--; renderQuestion(); } }
-
-function finishSetup() {
-  save();
-  toast('برنامه‌ات ذخیره شد ✅');
-  go('plan');
-}
-
-/* =========================================================
    صفحه‌ی اصلی
    ========================================================= */
 function renderHome() {
-  // استریک
   document.getElementById('streak-num').textContent = (state.daysDone || []).length;
 
-  // پیشرفت هفته
-  const weekCount = countThisWeek();
-  const target = (state.days || []).length * 2 || 6;
-  document.getElementById('week-progress').textContent = `${weekCount}/${target}`;
-  document.getElementById('week-fill').style.width = Math.min(100, weekCount / target * 100) + '%';
+  const today = dateStr();
+  const checks = (state.checks && state.checks[today]) || [];
+  const total = CHECK_ITEMS.length;
+  const done = checks.length;
+  document.getElementById('week-progress').textContent = `${done}/${total}`;
+  document.getElementById('week-fill').style.width = (done / total * 100) + '%';
 
-  // نکته‌ی امروز
   const tipIdx = new Date().getDate() % DAILY_TIPS.length;
   document.getElementById('daily-tip').textContent = DAILY_TIPS[tipIdx];
 
-  // چک‌لیست امروز
-  const today = dateStr();
-  const checks = (state.checks && state.checks[today]) || [];
-  const items = [
-    { key:'water', lbl:'💧 آب کافی نوشیدم', icon:'💧' },
-    { key:'sleep', lbl:'😴 خواب کافی داشتم', icon:'😴' },
-    { key:'train', lbl:'🏋️ تمرین امروز رو انجام دادم', icon:'🏋️' },
-    { key:'food',  lbl:'🍎 تغذیه‌ی درست داشتم', icon:'🍎' },
-    { key:'walk',  lbl:'🚶 ۳۰ دقیقه پیاده‌روی کردم', icon:'🚶' }
-  ];
-  document.getElementById('today-checks').innerHTML = items.map(it => {
+  document.getElementById('today-checks').innerHTML = CHECK_ITEMS.map(it => {
     const on = checks.includes(it.key) ? 'on' : '';
     return `<div class="check-row ${on}" onclick="toggleCheck('${it.key}')">
       <div class="check-box">${on ? '✓' : ''}</div>
@@ -769,19 +407,15 @@ function renderHome() {
     </div>`;
   }).join('');
 
-  // تمرین امروز
   const dayName = getTodayName();
   const isTrain = (state.days || []).includes(dayName);
   const tw = document.getElementById('today-workout');
   if (!isTrain) {
     tw.innerHTML = `<p>امروز (${dayName}) روز استراحته. بدن تو توی استراحت رشد می‌کنه.</p>
-      <button class="btn blue full" onclick="go('plan')" style="margin-top:12px">دیدن برنامه‌ی هفته</button>`;
+      <button class="btn blue full" onclick="go('plan')" style="margin-top:12px">دیدن برنامه</button>`;
   } else {
-    const plan = PLANS[state.body === 'full' ? 'chest' : state.body] || PLANS.chest;
-    const lvl = state.level === 'pro' ? 2 : state.level === 'mid' ? 1 : 0;
-    const lv = plan.levels[lvl];
-    tw.innerHTML = `<p>امروز (${dayName}) — ${plan.label} ${lv.name}</p>
-      <button class="btn blue full" onclick="go('plan')" style="margin-top:12px">دیدن حرکات امروز</button>`;
+    tw.innerHTML = `<p>امروز (${dayName}) — طناب زدن: ۶۰۰ عدد</p>
+      <button class="btn blue full" onclick="go('plan')" style="margin-top:12px">دیدن برنامه</button>`;
   }
 }
 
@@ -794,42 +428,26 @@ function toggleCheck(key) {
   if (i > -1) arr.splice(i, 1);
   else {
     arr.push(key);
-    if (key === 'water') { state.waterToday = (state.waterToday || 0) + 2.5; state.waterDate = today; }
-    if (key === 'train') {
-      if (!state.daysDone) state.daysDone = [];
-      if (!state.daysDone.includes(today)) state.daysDone.push(today);
-    }
+    if (!state.daysDone) state.daysDone = [];
+    if (!state.daysDone.includes(today)) state.daysDone.push(today);
     toast('انجام شد ✅');
   }
   save();
   renderHome();
 }
 
-function countThisWeek() {
-  const today = new Date();
-  const weekAgo = new Date(today.getTime() - 6 * 86400000);
-  return (state.daysDone || []).filter(d => new Date(d) >= weekAgo).length;
-}
-
 /* =========================================================
-   برنامه‌ی هفتگی
+   برنامه: فقط سینه + طناب زدن
    ========================================================= */
-let planTab = 'chest';
-
 function renderPlan() {
-  const tabs = document.getElementById('plan-tabs');
-  tabs.innerHTML = Object.keys(PLANS).map(k => {
-    const sel = k === planTab ? 'sel' : '';
-    return `<button class="tab ${sel}" onclick="switchPlanTab('${k}')">${PLANS[k].label}</button>`;
-  }).join('');
-
-  const plan = PLANS[planTab];
   const body = document.getElementById('plan-body');
   let html = '';
 
-  plan.levels.forEach((lv, i) => {
-    const stars = [0,1,2].map(n => `<i class="${n < lv.stars ? 'on' : ''}" style="display:inline-block;width:14px;height:4px;border-radius:2px;margin-left:3px;background:${n<lv.stars?'#0072ff':'#333'};transform:skewX(-20deg)"></i>`).join('');
-    html += `<div style="margin:16px 4px 8px;font-weight:700">${plan.label} ${lv.name} ${stars}</div>`;
+  // سینه
+  html += `<div class="card"><h3>🏋️ برنامه‌ی سینه</h3><p>حرکات شنا با ست و تکرار.</p></div>`;
+  CHEST_PLANS.forEach((lv, idx) => {
+    const stars = [0,1,2].map(n => `<span style="display:inline-block;width:14px;height:4px;border-radius:2px;margin-left:3px;background:${n<lv.stars?'#0072ff':'#333'};transform:skewX(-20deg)"></span>`).join('');
+    html += `<div style="margin:16px 4px 8px;font-weight:700">سینه ${lv.name} ${stars}</div>`;
     lv.ex.forEach(key => {
       const e = EX[key];
       html += `<div class="ex-card">
@@ -838,13 +456,24 @@ function renderPlan() {
           <div class="meta"><b>${e.sets} ست</b> × ${e.reps} • استراحت ${e.rest}</div>
           <div class="meta" style="margin-top:4px">💡 ${e.tip}</div>
         </div>
-        <div class="tag">${plan.label}</div>
+        <div class="tag">سینه</div>
       </div>`;
     });
   });
+
+  // طناب زدن
+  html += `<div class="card" style="margin-top:20px"><h3>🪢 برنامه‌ی طناب زدن</h3>
+    <div class="ex-card" style="margin-top:10px">
+      <div>
+        <div class="name">طناب زدن</div>
+        <div class="meta"><b>۶۰۰ عدد</b></div>
+      </div>
+      <div class="tag">کاردیو</div>
+    </div>
+  </div>`;
+
   body.innerHTML = html;
 }
-function switchPlanTab(k) { planTab = k; renderPlan(); }
 
 /* =========================================================
    تغذیه
@@ -861,7 +490,7 @@ function renderNutrition() {
   html += `</div>`;
   html += `<div class="card"><h3>💡 نکات کلیدی</h3>`;
   n.tips.forEach(t => {
-    html += `<div class="tip" style="display:flex;gap:8px;margin-bottom:10px;font-size:.88rem;color:#aaa;line-height:1.8"><span>•</span><span>${t}</span></div>`;
+    html += `<div style="display:flex;gap:8px;margin-bottom:10px;font-size:.88rem;color:#aaa;line-height:1.8"><span>•</span><span>${t}</span></div>`;
   });
   html += `</div>`;
   document.getElementById('nutrition-body').innerHTML = html;
@@ -870,84 +499,60 @@ function renderNutrition() {
 /* =========================================================
    یادآورها
    ========================================================= */
-const REM_LABELS = {
-  workout: { title:'یادآور تمرین', sub:'ساعت تمرین رو یادت می‌ندازه' },
-  water:   { title:'یادآور آب',    sub:'هر روز صبح یادت می‌ندازه آب بخوری' },
-  sleep:   { title:'یادآور خواب',  sub:'شب، یادت می‌نداره بخوابی' },
-  meal:    { title:'یادآور ناهار', sub:'ظهر، یادت می‌نداره غذا بخوری' }
-};
-
 function renderReminders() {
   const body = document.getElementById('reminders-body');
-  let html = '';
-  Object.keys(REM_LABELS).forEach(k => {
-    const r = state.reminders[k];
-    const info = REM_LABELS[k];
-    html += `<div class="reminder-row">
-      <div class="info">
-        <div class="title">${info.title}</div>
-        <div class="sub">${info.sub}</div>
-      </div>
-      <input type="time" value="${r.time}" onchange="setReminderTime('${k}', this.value)">
-      <div class="switch ${r.on ? 'on' : ''}" onclick="toggleReminder('${k}')"></div>
-    </div>`;
-  });
-  body.innerHTML = html;
+  const r = state.reminders.water;
+  body.innerHTML = `<div class="reminder-row">
+    <div class="info">
+      <div class="title">💧 یادآور آب</div>
+      <div class="sub">هر ۲ ساعت، از ۷ صبح تا ۱۱ شب — «رفیق پاشو، وقت آب خوردنه»</div>
+    </div>
+    <div class="switch ${r.on ? 'on' : ''}" onclick="toggleWaterReminder()"></div>
+  </div>`;
 }
 
-function toggleReminder(k) {
-  state.reminders[k].on = !state.reminders[k].on;
+function toggleWaterReminder() {
+  state.reminders.water.on = !state.reminders.water.on;
   save();
   renderReminders();
-  if (state.reminders[k].on) {
-    scheduleReminder(k);
-    toast('یادآور فعال شد ✅');
+  if (state.reminders.water.on) {
+    scheduleWaterReminder();
+    toast('یادآور آب فعال شد ✅');
   } else {
-    cancelReminder(k);
-    toast('یادآور خاموش شد');
+    cancelWaterReminder();
+    toast('یادآور آب خاموش شد');
   }
 }
-function setReminderTime(k, t) {
-  state.reminders[k].time = t;
-  save();
-  if (state.reminders[k].on) { cancelReminder(k); scheduleReminder(k); }
-}
 
-const reminderTimers = {};
-function scheduleReminder(k) {
-  cancelReminder(k);
-  const time = state.reminders[k].time;
-  const [h, m] = time.split(':').map(Number);
+let waterTimer = null;
+function scheduleWaterReminder() {
+  cancelWaterReminder();
   const now = new Date();
-  const next = new Date(now);
-  next.setHours(h, m, 0, 0);
-  if (next <= now) next.setDate(next.getDate() + 1);
+  const r = state.reminders.water;
+  let next = new Date(now);
+  next.setMinutes(0, 0, 0);
+  next.setHours(now.getHours() + 1);
+  while (next.getHours() % r.intervalHours !== 0 || next.getHours() < r.startHour) {
+    next.setHours(next.getHours() + 1);
+  }
+  if (next.getHours() > r.endHour) next.setDate(next.getDate() + 1), next.setHours(r.startHour);
   const ms = next - now;
-  reminderTimers[k] = setTimeout(() => {
-    sendNotification(REM_LABELS[k].title, REM_LABELS[k].sub);
-    scheduleReminder(k);
+  waterTimer = setTimeout(() => {
+    sendNotification('💧 وقت آب خوردنه', 'رفیق پاشو، وقت آب خوردنه');
+    scheduleWaterReminder();
   }, ms);
 }
-function cancelReminder(k) {
-  if (reminderTimers[k]) { clearTimeout(reminderTimers[k]); delete reminderTimers[k]; }
-}
+function cancelWaterReminder() { if (waterTimer) { clearTimeout(waterTimer); waterTimer = null; } }
 
 function requestNotif() {
   if (!('Notification' in window)) { toast('مرورگر اعلان رو پشتیبانی نمی‌کنه'); return; }
   Notification.requestPermission().then(p => {
-    if (p === 'granted') {
-      state.notifGranted = true;
-      save();
-      toast('اعلان فعال شد ✅');
-    } else {
-      toast('اجازه داده نشد');
-    }
+    if (p === 'granted') { state.notifGranted = true; save(); toast('اعلان فعال شد ✅'); }
+    else toast('اجازه داده نشد');
   });
 }
 function sendNotification(title, body) {
-  if (Notification.permission === 'granted') {
-    new Notification(title, { body, icon: 'icon-192.png' });
-  }
+  if (Notification.permission === 'granted') new Notification(title, { body });
 }
 
 /* =========================================================
@@ -956,8 +561,6 @@ function sendNotification(title, body) {
 function renderWeight() {
   const latest = state.weights && state.weights.length ? state.weights[state.weights.length - 1] : null;
   document.getElementById('weight-num').textContent = latest ? latest.kg.toFixed(1) : '--';
-
-  // نمودار
   const chart = document.getElementById('weight-chart');
   const last7 = (state.weights || []).slice(-7);
   if (last7.length === 0) {
@@ -971,16 +574,11 @@ function renderWeight() {
         <div class="day-lbl">${w.date.slice(5)}</div></div>`;
     }).join('');
   }
-
-  // تاریخچه
   const hist = document.getElementById('weight-history');
   const all = (state.weights || []).slice().reverse();
   hist.innerHTML = all.length === 0
     ? `<div style="color:#555;font-size:.85rem">هنوز چیزی ثبت نشده</div>`
-    : all.map(w => `<div class="ex-card">
-        <div class="name">${w.kg.toFixed(1)} kg</div>
-        <div class="meta">${w.date}</div>
-      </div>`).join('');
+    : all.map(w => `<div class="ex-card"><div class="name">${w.kg.toFixed(1)} kg</div><div class="meta">${w.date}</div></div>`).join('');
 }
 
 function addWeight() {
@@ -999,24 +597,61 @@ function addWeight() {
    آمار
    ========================================================= */
 function renderStats() {
-  document.getElementById('stat-days').textContent = (state.daysDone || []).length;
-  document.getElementById('stat-ex').textContent = state.totalEx || 0;
-  document.getElementById('stat-water').textContent = (state.waterToday || 0).toFixed(1);
-  const latest = state.weights && state.weights.length ? state.weights[state.weights.length - 1] : null;
-  document.getElementById('stat-weight').textContent = latest ? latest.kg.toFixed(1) : '--';
+  const today = dateStr();
+  const checks = (state.checks && state.checks[today]) || [];
 
-  const days = (state.daysDone || []).length;
-  const badges = [
-    { ic:'🌱', lbl:'اولین قدم', on: days >= 1 },
-    { ic:'🔥', lbl:'۷ روز',     on: days >= 7 },
-    { ic:'💪', lbl:'۳۰ روز',    on: days >= 30 },
-    { ic:'🏆', lbl:'۱۰۰ روز',   on: days >= 100 },
-    { ic:'💧', lbl:'آب‌خوری',   on: (state.waterToday || 0) >= 2 },
-    { ic:'⚖️', lbl:'ثبت وزن',   on: (state.weights || []).length >= 1 }
-  ];
-  document.getElementById('badges').innerHTML = badges.map(b =>
-    `<div class="badge ${b.on ? 'on' : ''}"><div class="ic">${b.ic}</div><div class="lbl">${b.lbl}</div></div>`
-  ).join('');
+  const done = CHECK_ITEMS.filter(it => checks.includes(it.key));
+  const miss = CHECK_ITEMS.filter(it => !checks.includes(it.key));
+
+  document.getElementById('done-list').innerHTML = done.length === 0
+    ? `<div style="color:#555;font-size:.85rem">هنوز کاری انجام ندادی</div>`
+    : done.map(it => `<div class="check-row on" style="cursor:default"><div class="check-box">✓</div><div class="lbl">${it.lbl}</div></div>`).join('');
+
+  document.getElementById('miss-list').innerHTML = miss.length === 0
+    ? `<div style="color:#4caf50;font-size:.85rem">همه‌ی کارها انجام شد! 🎉</div>`
+    : miss.map(it => `<div class="check-row" style="cursor:default"><div class="check-box"></div><div class="lbl">${it.lbl}</div></div>`).join('');
+
+  document.getElementById('period-stats').innerHTML = '';
+}
+
+function showPeriodStats(period) {
+  const days = period === 'week' ? 7 : 30;
+  const today = new Date();
+  const dates = [];
+  for (let i = 0; i < days; i++) {
+    const d = new Date(today.getTime() - i * 86400000);
+    dates.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);
+  }
+
+  const stats = CHECK_ITEMS.map(it => {
+    let doneCount = 0;
+    dates.forEach(ds => {
+      const arr = (state.checks && state.checks[ds]) || [];
+      if (arr.includes(it.key)) doneCount++;
+    });
+    return { item: it, done: doneCount, miss: days - doneCount,
+             pctDone: Math.round(doneCount / days * 100),
+             pctMiss: Math.round((days - doneCount) / days * 100) };
+  });
+
+  const sortedDone = [...stats].sort((a,b) => b.done - a.done).slice(0, 5);
+  const sortedMiss = [...stats].sort((a,b) => b.miss - a.miss).slice(0, 5);
+
+  let html = `<div class="stat-section"><h3>📈 بیشترین انجام‌شده (${period === 'week' ? 'هفته' : 'ماه'} اخیر)</h3>`;
+  sortedDone.forEach(s => {
+    html += `<div class="stat-item"><span class="lbl">${s.item.lbl}</span><span class="pct">${s.pctDone}٪</span></div>
+      <div class="stat-bar"><div class="fill" style="width:${s.pctDone}%"></div></div>`;
+  });
+  html += `</div>`;
+
+  html += `<div class="stat-section"><h3>📉 بیشترین انجام‌نشده (${period === 'week' ? 'هفته' : 'ماه'} اخیر)</h3>`;
+  sortedMiss.forEach(s => {
+    html += `<div class="stat-item"><span class="lbl">${s.item.lbl}</span><span class="pct" style="color:#ff6b35">${s.pctMiss}٪</span></div>
+      <div class="stat-bar miss"><div class="fill" style="width:${s.pctMiss}%"></div></div>`;
+  });
+  html += `</div>`;
+
+  document.getElementById('period-stats').innerHTML = html;
 }
 
 function resetAll() {
@@ -1065,17 +700,19 @@ function getTodayName() {
    ========================================================= */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 
-// اگه برنامه‌ی کاربر ذخیره نشده، بره سوال‌ها
+// اگه کاربر قبلاً تنظیمات رو انجام داده
 if (!state.goal) {
-  setTimeout(() => startSetup(), 300);
-} else {
-  renderHome();
+  // تنظیمات ساده — سوال‌ها حذف شدن، فقط هدف رو بگیر
+  // اما چون سوال‌ها حذف شدن، مستقیم برو برنامه
+  state.goal = 'fit';
+  state.days = ['شنبه','دوشنبه','چهارشنبه'];
+  state.level = 'beginner';
+  state.place = 'home';
+  save();
 }
+renderHome();
 
-// یادآورهای فعال رو دوباره برنامه‌ریزی کن
-Object.keys(state.reminders).forEach(k => {
-  if (state.reminders[k].on) scheduleReminder(k);
-});
+if (state.reminders.water.on) scheduleWaterReminder();
 </script>
 </body>
 </html>
